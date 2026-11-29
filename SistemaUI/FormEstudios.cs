@@ -11,16 +11,7 @@ namespace SistemaUI
 {
     public partial class FormEstudios : Form
     {
-        public FormEstudios()
-        {
-            InitializeComponent();
-        }
 
-        private void FormEstudios_Load(object sender, EventArgs e)
-        {
-            //para centar los controles
-            CentrarControles();
-        }
         private readonly Paciente paciente;
 
         public FormEstudios(Paciente paciente)
@@ -29,6 +20,12 @@ namespace SistemaUI
             this.paciente = paciente;
         }
 
+        private void FormEstudios_Load(object sender, EventArgs e)
+        {
+            //para centar los controles
+            CentrarControles();
+        }
+        
         //
         private void CentrarControles()
         {

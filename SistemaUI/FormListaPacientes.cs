@@ -177,17 +177,6 @@ namespace SistemaUI
             var principal = Parent.FindForm() as FormPrincipalOdontologo;
             BeginInvoke(new Action(() => principal?.AbrirFormulario(new FormCrearHistoriaClinica())));
         }
-        
-
-        private void panelContenido_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void panelContenido_Paint_1(object sender, PaintEventArgs e)
-        {
-
-        }
 
         private void panelContenido_Paint_2(object sender, PaintEventArgs e)
         {

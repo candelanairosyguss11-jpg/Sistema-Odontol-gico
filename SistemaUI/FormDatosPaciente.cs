@@ -11,9 +11,11 @@ namespace SistemaUI
 {
     public partial class FormDatosPaciente : Form
     {
-        public FormDatosPaciente()
+        private readonly Paciente paciente;
+        public FormDatosPaciente(Paciente paciente)
         {
-            //InitializeComponent();
+            InitializeComponent();
+            this.paciente = paciente;
         }
         private HistoriaClinica historia;
 
@@ -31,13 +33,7 @@ namespace SistemaUI
             label5.Text = "Obra Social: " + (string.IsNullOrWhiteSpace(paciente.ObraSocial) ? "-" : paciente.ObraSocial);
             label7.Text = "Num. de Afiliado" + (string.IsNullOrWhiteSpace(paciente.NumAfiliado) ? "-" : paciente.NumAfiliado);
         }
-        private readonly Paciente paciente;
-        public FormDatosPaciente(Paciente paciente)
-        {
-            InitializeComponent();
-            this.paciente = paciente;
-        }
-
+        
         private void label3_Click(object sender, EventArgs e)
         {
 

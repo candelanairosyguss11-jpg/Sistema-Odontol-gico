@@ -84,7 +84,6 @@ namespace SistemaUI
 
         }
 
-
         //
         private void CentrarControles()
         {

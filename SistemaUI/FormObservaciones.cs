@@ -11,17 +11,6 @@ namespace SistemaUI
 {
     public partial class FormObservaciones : Form
     {
-        public FormObservaciones()
-        {
-            InitializeComponent();
-        }
-
-        private void FormObservaciones_Load(object sender, EventArgs e)
-        {
-            //para centar los controles
-            CentrarControles();
-            historia = Servicios.Historias.ObtenerPorPaciente(paciente.Id);
-        }
         private readonly Paciente paciente;
         private HistoriaClinica historia;
         public FormObservaciones(Paciente paciente)
@@ -30,6 +19,12 @@ namespace SistemaUI
             this.paciente = paciente;
         }
 
+        private void FormObservaciones_Load(object sender, EventArgs e)
+        {
+            //para centar los controles
+            CentrarControles();
+            historia = Servicios.Historias.ObtenerPorPaciente(paciente.Id);
+        }
 
         //
         private void CentrarControles()
@@ -72,16 +67,7 @@ namespace SistemaUI
 
         private void buttonAgregar_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    Servicios.Historias.AgregarObservacion(historia.Id, Sesion.OdontologoActual, textNuevaObservacion.Text, null);
-            //    textNuevaObservacion.Clear();
-            //    MostrarObservaciones();
-            //}
-            //catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException)
-            //{
-            //    MessageBox.Show(ex.Message);
-            //}
+            
         }
     }
 }

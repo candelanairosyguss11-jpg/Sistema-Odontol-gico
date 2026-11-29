@@ -14,5 +14,10 @@ namespace SistemaUI
         {
             InitializeComponent();
         }
+
+        private void FormCrearHistoriaClinica_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

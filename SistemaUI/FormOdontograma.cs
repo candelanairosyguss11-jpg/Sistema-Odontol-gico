@@ -11,16 +11,6 @@ namespace SistemaUI
 {
     public partial class FormOdontograma : Form
     {
-        public FormOdontograma()
-        {
-            InitializeComponent();
-        }
-
-        private void FormOdontograma_Load(object sender, EventArgs e)
-        {
-            //para centar los controles
-            CentrarControles();
-        }
         private readonly Paciente paciente;
         public FormOdontograma(Paciente paciente)
         {
@@ -28,6 +18,12 @@ namespace SistemaUI
             this.paciente = paciente;
         }
 
+        private void FormOdontograma_Load(object sender, EventArgs e)
+        {
+            //para centar los controles
+            CentrarControles();
+        }
+        
         //
         private void CentrarControles()
         {

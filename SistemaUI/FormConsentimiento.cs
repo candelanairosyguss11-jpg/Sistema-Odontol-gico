@@ -11,22 +11,17 @@ namespace SistemaUI
 {
     public partial class FormConsentimiento : Form
     {
-        public FormConsentimiento()
-        {
-            InitializeComponent();
-        }
-
-        private void FormConsentimiento_Load(object sender, EventArgs e)
-        {
-            //para centar los controles
-            CentrarControles();
-        }
         private readonly Paciente paciente;
         public FormConsentimiento(Paciente paciente)
         {
             InitializeComponent();
             this.paciente = paciente;
-            
+
+        }
+        private void FormConsentimiento_Load(object sender, EventArgs e)
+        {
+            //para centar los controles
+            CentrarControles();
         }
 
         //
@@ -67,7 +62,6 @@ namespace SistemaUI
             }
             this.ResumeLayout();
         }
-
 
     }
 }
