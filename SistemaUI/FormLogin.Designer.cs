@@ -58,9 +58,9 @@
             DNI.AutoSize = true;
             DNI.Location = new Point(286, 67);
             DNI.Name = "DNI";
-            DNI.Size = new Size(92, 20);
+            DNI.Size = new Size(35, 20);
             DNI.TabIndex = 1;
-            DNI.Text = "Ingresar DNI";
+            DNI.Text = "DNI";
             DNI.Click += label2_Click;
             // 
             // Contraseña
