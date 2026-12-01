@@ -30,6 +30,10 @@
         {
             textDNI = new TextBox();
             panelAltaRapida = new Panel();
+            textNumAfiliado = new TextBox();
+            label10 = new Label();
+            comboBoxObraSocial = new ComboBox();
+            label9 = new Label();
             label8 = new Label();
             dateTimePickerHora = new DateTimePicker();
             labelDuracion = new Label();
@@ -58,10 +62,6 @@
             textNombre = new TextBox();
             labelPaciente = new Label();
             ButtonVolver = new Button();
-            label9 = new Label();
-            comboBoxObraSocial = new ComboBox();
-            label10 = new Label();
-            textBoxNumAfiliado = new TextBox();
             panelAltaRapida.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numDuracion).BeginInit();
             SuspendLayout();
@@ -76,7 +76,7 @@
             // 
             // panelAltaRapida
             // 
-            panelAltaRapida.Controls.Add(textBoxNumAfiliado);
+            panelAltaRapida.Controls.Add(textNumAfiliado);
             panelAltaRapida.Controls.Add(label10);
             panelAltaRapida.Controls.Add(comboBoxObraSocial);
             panelAltaRapida.Controls.Add(label9);
@@ -113,6 +113,41 @@
             panelAltaRapida.Size = new Size(809, 783);
             panelAltaRapida.TabIndex = 9;
             panelAltaRapida.Paint += panelAltaRapida_Paint;
+            // 
+            // textNumAfiliado
+            // 
+            textNumAfiliado.Location = new Point(564, 691);
+            textNumAfiliado.Name = "textNumAfiliado";
+            textNumAfiliado.Size = new Size(143, 27);
+            textNumAfiliado.TabIndex = 29;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(453, 693);
+            label10.Name = "label10";
+            label10.Size = new Size(104, 20);
+            label10.TabIndex = 28;
+            label10.Text = "Num. Afiliado:";
+            // 
+            // comboBoxObraSocial
+            // 
+            comboBoxObraSocial.FormattingEnabled = true;
+            comboBoxObraSocial.Location = new Point(215, 690);
+            comboBoxObraSocial.Name = "comboBoxObraSocial";
+            comboBoxObraSocial.Size = new Size(206, 28);
+            comboBoxObraSocial.TabIndex = 27;
+            comboBoxObraSocial.SelectedIndexChanged += comboBoxObraSocial_SelectedIndexChanged;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(86, 693);
+            label9.Name = "label9";
+            label9.Size = new Size(89, 20);
+            label9.TabIndex = 26;
+            label9.Text = "Obra Social:";
+            label9.Click += label9_Click;
             // 
             // label8
             // 
@@ -173,6 +208,7 @@
             buttonBuscarDNI.TabIndex = 8;
             buttonBuscarDNI.Text = "Buscar DNI";
             buttonBuscarDNI.UseVisualStyleBackColor = true;
+            buttonBuscarDNI.Click += buttonBuscarDNI_Click_1;
             // 
             // labelFechaTurno
             // 
@@ -372,40 +408,6 @@
             ButtonVolver.UseVisualStyleBackColor = true;
             ButtonVolver.Click += buttonVolver_Click;
             // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(86, 693);
-            label9.Name = "label9";
-            label9.Size = new Size(89, 20);
-            label9.TabIndex = 26;
-            label9.Text = "Obra Social:";
-            label9.Click += label9_Click;
-            // 
-            // comboBoxObraSocial
-            // 
-            comboBoxObraSocial.FormattingEnabled = true;
-            comboBoxObraSocial.Location = new Point(215, 690);
-            comboBoxObraSocial.Name = "comboBoxObraSocial";
-            comboBoxObraSocial.Size = new Size(206, 28);
-            comboBoxObraSocial.TabIndex = 27;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Location = new Point(453, 693);
-            label10.Name = "label10";
-            label10.Size = new Size(104, 20);
-            label10.TabIndex = 28;
-            label10.Text = "Num. Afiliado:";
-            // 
-            // textBoxNumAfiliado
-            // 
-            textBoxNumAfiliado.Location = new Point(564, 691);
-            textBoxNumAfiliado.Name = "textBoxNumAfiliado";
-            textBoxNumAfiliado.Size = new Size(143, 27);
-            textBoxNumAfiliado.TabIndex = 29;
-            // 
             // FormAgregarTurno
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -455,7 +457,7 @@
         private DateTimePicker dateTimePickerHora;
         private Label label8;
         private Label label9;
-        private TextBox textBoxNumAfiliado;
+        private TextBox textNumAfiliado;
         private Label label10;
         private ComboBox comboBoxObraSocial;
     }

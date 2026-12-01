@@ -8,6 +8,8 @@ public class ContenedorServicios
     public ServicioTratamientos Tratamientos { get; }
     public ServicioTurnos Turnos { get; }
     public ServicioHistorias Historias { get; }
+    public ServicioObraSocial ObrasSociales { get; }
+    
 
     public ContenedorServicios()
     {
@@ -18,5 +20,6 @@ public class ContenedorServicios
         Tratamientos = new ServicioTratamientos(new RepositorioJson<Tratamiento>("tratamientos.json"));
         Turnos = new ServicioTurnos(new RepositorioJson<Turno>("turnos.json"), Pacientes, Tratamientos);
         Historias = new ServicioHistorias(new RepositorioJson<HistoriaClinica>("historias.json"), Pacientes, Tratamientos);
+        ObrasSociales = new ServicioObraSocial(new RepositorioJson<ObraSocial>("obrassociales.json"));
     }
 }

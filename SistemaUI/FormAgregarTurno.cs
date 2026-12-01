@@ -35,6 +35,9 @@ namespace SistemaUI
 
             CargarTratamientosDelOdontologo();
             dateTimePickerFechaTurno.MinDate = DateTime.Today;
+
+            CargarObrasSociales();
+
         }
 
         private void CargarTratamientosDelOdontologo()
@@ -83,6 +86,7 @@ namespace SistemaUI
                 textTelefono.Text = pacienteActual.Telefono;
                 textCorreo.Text = pacienteActual.Correo;
                 dateTimePicker1.Value = pacienteActual.FechaNacimiento.ToDateTime(TimeOnly.MinValue);
+
 
                 HabilitarCamposPaciente(false);
                 MessageBox.Show($"Paciente encontrado: {pacienteActual.NombreCompleto}", "Paciente existente", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -223,6 +227,15 @@ namespace SistemaUI
             this.ResumeLayout();
         }
 
+        private void CargarObrasSociales()
+        {
+            var opciones = new List<string> { ObraSocial.AtencionParticular };
+            opciones.AddRange(Servicios.ObrasSociales.ObtenerActivas().Select(o => o.Nombre));
+
+            comboBoxObraSocial.DataSource = opciones;
+            comboBoxObraSocial.SelectedIndex = 0; // por defecto: atención particular
+        }
+
         private void labelPaciente_Click(object sender, EventArgs e)
         {
 
@@ -251,6 +264,20 @@ namespace SistemaUI
         private void label9_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void comboBoxObraSocial_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool particular = comboBoxObraSocial.Text == ObraSocial.AtencionParticular;
+            textNumAfiliado.Enabled = !particular;
+            if (particular) textNumAfiliado.Clear();
+        }
+
+        private void buttonBuscarDNI_Click_1(object sender, EventArgs e)
+        {
+            int pos = comboBoxObraSocial.Items.IndexOf(pacienteActual.ObraSocial);
+            comboBoxObraSocial.SelectedIndex = pos >= 0 ? pos : 0;
+            textNumAfiliado.Text = pacienteActual.NumAfiliado;
         }
     }
 }

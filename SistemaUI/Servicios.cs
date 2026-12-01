@@ -11,6 +11,7 @@ namespace SistemaUI
         public static ServicioTratamientos Tratamientos => _contenedor.Tratamientos;
         public static ServicioTurnos Turnos => _contenedor.Turnos;
         public static ServicioHistorias Historias => _contenedor.Historias;
+        public static ServicioObraSocial ObrasSociales => _contenedor.ObrasSociales;
     }
 
     public static class Sesion

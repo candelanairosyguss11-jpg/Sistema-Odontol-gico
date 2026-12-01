@@ -228,5 +228,61 @@ namespace SistemaUI
             }
             this.ResumeLayout();
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            MostrarSeccion(labelObras, panelObrasS);
+            RecargarObras();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void FormObrasSociales_Load(object sender, EventArgs e)
+        {
+            dgv.AutoGenerateColumns = true;
+            RecargarObras();
+        }
+
+        private void RecargarObras()
+        {
+            dgv.DataSource = null;
+            dgv.DataSource = Servicios.ObrasSociales.ObtenerTodas();
+            if (dgv.Columns.Contains("Id")) dgv.Columns["Id"].Visible = false;
+        }
+
+
+        private void buttonActivarO_Click(object sender, EventArgs e)
+        {
+            if (dgv.CurrentRow?.DataBoundItem is not ObraSocial o)
+            {
+                MessageBox.Show("Elegí una obra social.");
+                return;
+            }
+
+            if (o.Activo) Servicios.ObrasSociales.Desactivar(o.Id);
+            else Servicios.ObrasSociales.Reactivar(o.Id);
+            RecargarObras();
+        }
+
+        private void buttonAg_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Servicios.ObrasSociales.Agregar(new ObraSocial { Nombre = textNombre.Text });
+                textNombre.Clear();
+                RecargarObras();
+            }
+            catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }

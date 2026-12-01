@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Sistema_Odontológico
+{
+    public class ObraSocial : IEntidad
+    {
+        public const string AtencionParticular = "Atención particular";
+
+        public int Id { get; set; }
+
+        public string Nombre
+        {
+            get;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("El nombre de la obra social no puede estar vacío.");
+                }
+                field = value.Trim();
+            }
+        }
+
+        public bool Activo { get; set; } = true; // baja lógica, como los tratamientos
+
+        public override string ToString()
+        {
+            return Nombre;
+        }
+    }
+}
