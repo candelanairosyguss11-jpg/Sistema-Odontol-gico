@@ -103,7 +103,7 @@ namespace SistemaUI
                 }
                 else
                 {
-                    grilla.Rows[idx].HeaderCell.Value = ":" + minuto.ToString("00");
+                    grilla.Rows[idx].HeaderCell.Value = hora + ":" + minuto.ToString("00");
                 }
             }
         }
