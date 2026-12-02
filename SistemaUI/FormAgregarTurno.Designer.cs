@@ -75,6 +75,7 @@
             // 
             // panelAltaRapida
             // 
+            panelAltaRapida.Anchor = AnchorStyles.Left;
             panelAltaRapida.Controls.Add(textNumAfiliado);
             panelAltaRapida.Controls.Add(label10);
             panelAltaRapida.Controls.Add(comboBoxObraSocial);
