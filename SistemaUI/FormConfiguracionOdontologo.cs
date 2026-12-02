@@ -22,7 +22,7 @@ namespace SistemaUI
 
         private void MostrarSeccion(Label labelActivo, Panel panelActivo)
         {
-            Label[] opciones = { labelTratamientos, labelCambiarContrasena, labelMisDatos, labelMisHorarios, labelGestionSecreta };
+            Label[] opciones = { labelTratamientos, labelCambiarContrasena, labelMisDatos, labelMisHorarios, labelGestionSecreta, labelObras};
             foreach (var lbl in opciones)
             {
                 lbl.ForeColor = lbl == labelActivo ? Color.MediumPurple : Color.Black;
