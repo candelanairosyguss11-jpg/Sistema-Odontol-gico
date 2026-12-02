@@ -31,7 +31,6 @@
             ListadePacientes = new Label();
             textBuscarPaciente = new TextBox();
             dataGridViewPacientes = new DataGridView();
-            button1 = new Button();
             panelMenu = new Panel();
             panelContenido = new Panel();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPacientes).BeginInit();
@@ -70,20 +69,9 @@
             dataGridViewPacientes.TabIndex = 2;
             dataGridViewPacientes.CellContentClick += dataGridViewPacientes_CellContentClick;
             // 
-            // button1
-            // 
-            button1.Location = new Point(1244, 16);
-            button1.Name = "button1";
-            button1.Size = new Size(157, 29);
-            button1.TabIndex = 3;
-            button1.Text = "Crear Historia Clinica";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
             // panelMenu
             // 
             panelMenu.Controls.Add(ListadePacientes);
-            panelMenu.Controls.Add(button1);
             panelMenu.Controls.Add(textBuscarPaciente);
             panelMenu.Location = new Point(0, -1);
             panelMenu.Name = "panelMenu";
@@ -123,7 +111,6 @@
         private Label ListadePacientes;
         private TextBox textBuscarPaciente;
         private DataGridView dataGridViewPacientes;
-        private Button button1;
         private Panel panelMenu;
         private Panel panelContenido;
     }

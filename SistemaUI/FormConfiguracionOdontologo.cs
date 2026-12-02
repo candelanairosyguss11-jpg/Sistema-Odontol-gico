@@ -22,7 +22,7 @@ namespace SistemaUI
 
         private void MostrarSeccion(Label labelActivo, Panel panelActivo)
         {
-            Label[] opciones = { labelTratamientos, labelCambiarContrasena, labelMisDatos, labelMisHorarios, labelGestionSecreta, labelObras};
+            Label[] opciones = { labelTratamientos, labelCambiarContrasena, labelMisDatos, labelMisHorarios, labelGestionSecreta, labelObras };
             foreach (var lbl in opciones)
             {
                 lbl.ForeColor = lbl == labelActivo ? Color.MediumPurple : Color.Black;
@@ -229,25 +229,15 @@ namespace SistemaUI
             this.ResumeLayout();
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void labelObras_Click(object sender, EventArgs e)
         {
             MostrarSeccion(labelObras, panelObrasS);
             RecargarObras();
         }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private void label2_Click(object sender, EventArgs e)
         {
 
-        }
-        private void FormObrasSociales_Load(object sender, EventArgs e)
-        {
-            dgv.AutoGenerateColumns = true;
-            RecargarObras();
         }
 
         private void RecargarObras()
@@ -283,6 +273,16 @@ namespace SistemaUI
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void label2_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            
         }
     }
 }
