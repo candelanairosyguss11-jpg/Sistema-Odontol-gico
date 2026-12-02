@@ -275,9 +275,9 @@ namespace SistemaUI
 
         private void buttonBuscarDNI_Click_1(object sender, EventArgs e)
         {
-            int pos = comboBoxObraSocial.Items.IndexOf(pacienteActual.ObraSocial);
-            comboBoxObraSocial.SelectedIndex = pos >= 0 ? pos : 0;
-            textNumAfiliado.Text = pacienteActual.NumAfiliado;
+            //int pos = comboBoxObraSocial.Items.IndexOf(pacienteActual.ObraSocial);
+            //comboBoxObraSocial.SelectedIndex = pos >= 0 ? pos : 0;
+            //textNumAfiliado.Text = pacienteActual.NumAfiliado;
         }
     }
 }

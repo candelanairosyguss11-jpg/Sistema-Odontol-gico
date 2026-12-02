@@ -25,6 +25,11 @@ namespace SistemaUI
             AbrirEnPanel(new FormDatosPaciente(paciente));//para que en el panel al abrir la historia clinica parazca primero el formulario de datos del paciente
             //para centar los controles
             CentrarControles();
+
+            if (Servicios.Historias.ObtenerPorPaciente(paciente.Id) == null)
+                Servicios.Historias.Crear(new HistoriaClinica { PacienteId = paciente.Id }, Sesion.OdontologoActual);
+
+            AbrirEnPanel(new FormDatosPaciente(paciente));
         }
         private void AbrirEnPanel(Form f)
         {

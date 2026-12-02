@@ -161,7 +161,7 @@ namespace SistemaUI
 
             try
             {
-                // si el paciente no tiene historia, se crea; si ya tiene, se abre la existente
+                // si no tiene historia se crea; si ya tiene, se abre la existente
                 if (Servicios.Historias.ObtenerPorPaciente(paciente.Id) == null)
                 {
                     var historia = new HistoriaClinica { PacienteId = paciente.Id };
@@ -175,7 +175,8 @@ namespace SistemaUI
             }
 
             var principal = Parent.FindForm() as FormPrincipalOdontologo;
-            BeginInvoke(new Action(() => principal?.AbrirFormulario(new FormCrearHistoriaClinica())));
+            BeginInvoke(new Action(() => principal?.AbrirFormulario(new FormHistoriasClinicas(paciente))));
+
         }
 
         private void panelContenido_Paint_2(object sender, PaintEventArgs e)

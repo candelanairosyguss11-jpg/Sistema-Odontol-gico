@@ -13,6 +13,8 @@ namespace SistemaUI
     {
 
         private readonly Paciente paciente;
+        private HistoriaClinica historia;
+        private List<Estudio> estudios = new();
 
         public FormEstudios(Paciente paciente)
         {
@@ -24,8 +26,26 @@ namespace SistemaUI
         {
             //para centar los controles
             CentrarControles();
+
+            comboTipo.DataSource = Enum.GetValues(typeof(TipoEstudio));
+            CargarEstudios();
         }
-        
+
+        private void CargarEstudios()
+        {
+            historia = Servicios.Historias.ObtenerPorPaciente(paciente.Id);
+            estudios = historia.Estudios.OrderByDescending(x => x.FechaCarga).ToList();
+
+            dgvEstudios.DataSource = estudios.Select(x => new
+            {
+                Fecha = x.FechaCarga.ToString("dd/MM/yyyy"),
+                Tipo = x.Tipo.ToString(),
+                Nombre = x.NombreOriginal,
+                Comentario = x.Comentario
+            }).ToList();
+        }
+
+
         //
         private void CentrarControles()
         {
@@ -65,5 +85,54 @@ namespace SistemaUI
             this.ResumeLayout();
         }
 
+        private void buttonAdjuntar_Click(object sender, EventArgs e)
+        {
+            using var dialogo = new OpenFileDialog { Filter = "Imágenes y PDF|*.jpg;*.jpeg;*.png;*.pdf" };
+            if (dialogo.ShowDialog() != DialogResult.OK) return;
+
+            try
+            {
+                Servicios.Historias.AgregarEstudioArchivo(historia.Id, Sesion.OdontologoActual,
+                    dialogo.FileName, (TipoEstudio)comboTipo.SelectedItem, textComentario.Text.Trim());
+                textComentario.Clear();
+                CargarEstudios();
+            }
+            catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException || ex is IOException)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void buttonAgregar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Servicios.Historias.AgregarEstudioEnlace(historia.Id, Sesion.OdontologoActual,
+                    textEnlace.Text.Trim(), textComentario.Text.Trim());
+                textEnlace.Clear();
+                textComentario.Clear();
+                CargarEstudios();
+            }
+            catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void buttonAbrir_Click(object sender, EventArgs e)
+        {
+            if (dgvEstudios.CurrentRow == null) { MessageBox.Show("Elegí un estudio."); return; }
+            Estudio estudio = estudios[dgvEstudios.CurrentRow.Index];
+
+            try
+            {
+                if (estudio.EsEnlace) ServicioArchivos.AbrirEnlace(estudio.Enlace);
+                else ServicioArchivos.Abrir(estudio.RutaRelativa);
+            }
+            catch (Exception ex) when (ex is IOException || ex is ArgumentException)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }
