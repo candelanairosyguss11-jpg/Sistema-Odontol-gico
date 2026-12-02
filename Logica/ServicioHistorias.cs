@@ -143,5 +143,29 @@ namespace Sistema_Odontológico
 
             return historiaClinica;
         }
+
+        public void RegistrarPieza(int historiaId, Odontologo autor, int numero, EstadoPieza estado, string comentario)
+        {
+            HistoriaClinica historia = ObtenerHistoriaExistente(historiaId);
+
+            if (!PiezaDental.EsNumeroValido(numero))
+            {
+                throw new ArgumentException("El número de pieza no es válido.");
+            }
+
+            PiezaDental pieza = historia.Odontograma.FirstOrDefault(p => p.Numero == numero);
+            if (pieza == null)
+            {
+                pieza = new PiezaDental { Numero = numero };
+                historia.Odontograma.Add(pieza);
+            }
+
+            pieza.Estado = estado;
+            pieza.Comentario = comentario?.Trim() ?? string.Empty;
+            pieza.FechaActualizacion = DateTime.Now;
+
+            historia.RegistrarModificacion(autor.Id);
+            _repoHistorias.Actualizar(historia);
+        }
     }
 }

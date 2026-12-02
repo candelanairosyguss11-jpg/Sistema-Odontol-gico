@@ -22,6 +22,8 @@ namespace Sistema_Odontológico
         public List<Estudio> Estudios { get; set; } = new List<Estudio>();
         public List<Consentimiento> Consentimientos { get; set; } = new List<Consentimiento>();
 
+        public List<PiezaDental> Odontograma { get; set; } = new List<PiezaDental>();
+
         public void RegistrarModificacion(int odontologoId)
         {
             UltimaModificacionPorId = odontologoId;
