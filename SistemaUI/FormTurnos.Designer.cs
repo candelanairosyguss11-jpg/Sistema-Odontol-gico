@@ -49,7 +49,7 @@
             // 
             // buttonreprogramarTurno
             // 
-            buttonreprogramarTurno.Location = new Point(0, 242);
+            buttonreprogramarTurno.Location = new Point(0, 270);
             buttonreprogramarTurno.Name = "buttonreprogramarTurno";
             buttonreprogramarTurno.Size = new Size(204, 54);
             buttonreprogramarTurno.TabIndex = 1;
@@ -59,7 +59,7 @@
             // 
             // buttonCancelarTurno
             // 
-            buttonCancelarTurno.Location = new Point(0, 167);
+            buttonCancelarTurno.Location = new Point(0, 179);
             buttonCancelarTurno.Name = "buttonCancelarTurno";
             buttonCancelarTurno.Size = new Size(204, 54);
             buttonCancelarTurno.TabIndex = 2;
