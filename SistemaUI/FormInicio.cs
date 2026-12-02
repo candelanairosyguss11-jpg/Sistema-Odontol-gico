@@ -10,7 +10,7 @@ namespace SistemaUI
     public partial class FormInicio : Form
     {
         private const int HoraInicio = 8, HoraFin = 21;
-        private const int AlturaFila = 26;
+        private const int AlturaFila = 45;
         private readonly CultureInfo cultura = new CultureInfo("es-AR");
         private readonly Odontologo odontologoFijo;
         private DateTime semanaInicio;
