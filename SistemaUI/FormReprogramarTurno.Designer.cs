@@ -38,8 +38,10 @@
             label7 = new Label();
             labelFechaTurno = new Label();
             dateTimePickerFechaTurno = new DateTimePicker();
+            panel1 = new Panel();
             ((System.ComponentModel.ISupportInitialize)panelReprogramar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numDuracion).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // buttonBuscarDNI
@@ -90,6 +92,7 @@
             // 
             // labelDuracion
             // 
+            labelDuracion.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             labelDuracion.AutoSize = true;
             labelDuracion.Location = new Point(464, 521);
             labelDuracion.Name = "labelDuracion";
@@ -110,6 +113,7 @@
             // 
             // label7
             // 
+            label7.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label7.AutoSize = true;
             label7.Location = new Point(489, 478);
             label7.Name = "label7";
@@ -119,6 +123,7 @@
             // 
             // labelFechaTurno
             // 
+            labelFechaTurno.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             labelFechaTurno.AutoSize = true;
             labelFechaTurno.Location = new Point(423, 432);
             labelFechaTurno.Name = "labelFechaTurno";
@@ -134,28 +139,38 @@
             dateTimePickerFechaTurno.Size = new Size(250, 27);
             dateTimePickerFechaTurno.TabIndex = 25;
             // 
+            // panel1
+            // 
+            panel1.Anchor = AnchorStyles.None;
+            panel1.Controls.Add(dateTimePickerHora);
+            panel1.Controls.Add(labelDuracion);
+            panel1.Controls.Add(numDuracion);
+            panel1.Controls.Add(label7);
+            panel1.Controls.Add(labelFechaTurno);
+            panel1.Controls.Add(dateTimePickerFechaTurno);
+            panel1.Controls.Add(panelReprogramar);
+            panel1.Controls.Add(textDNI);
+            panel1.Controls.Add(buttonReprogramar);
+            panel1.Controls.Add(buttonBuscarDNI);
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(1898, 984);
+            panel1.TabIndex = 31;
+            // 
             // FormReprogramarTurno
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1898, 984);
-            Controls.Add(dateTimePickerHora);
-            Controls.Add(labelDuracion);
-            Controls.Add(numDuracion);
-            Controls.Add(label7);
-            Controls.Add(labelFechaTurno);
-            Controls.Add(dateTimePickerFechaTurno);
-            Controls.Add(panelReprogramar);
-            Controls.Add(textDNI);
-            Controls.Add(buttonReprogramar);
-            Controls.Add(buttonBuscarDNI);
+            Controls.Add(panel1);
             Name = "FormReprogramarTurno";
             Text = "FormReprogramarTurno";
             Load += FormReprogramarTurno_Load;
             ((System.ComponentModel.ISupportInitialize)panelReprogramar).EndInit();
             ((System.ComponentModel.ISupportInitialize)numDuracion).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -169,5 +184,6 @@
         private Label label7;
         private Label labelFechaTurno;
         private DateTimePicker dateTimePickerFechaTurno;
+        private Panel panel1;
     }
 }
