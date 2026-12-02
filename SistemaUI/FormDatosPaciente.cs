@@ -31,7 +31,7 @@ namespace SistemaUI
             label3.Text = "Correo: " + paciente.Correo;
             label4.Text = $"Fecha de Nacimiento: {paciente.FechaNacimiento:dd/MM/yyyy} ({paciente.Edad} años)";
             label5.Text = "Obra Social: " + (string.IsNullOrWhiteSpace(paciente.ObraSocial) ? "-" : paciente.ObraSocial);
-            label7.Text = "Num. de Afiliado" + (string.IsNullOrWhiteSpace(paciente.NumAfiliado) ? "-" : paciente.NumAfiliado);
+            label7.Text = "Num. de Afiliado: " + (string.IsNullOrWhiteSpace(paciente.NumAfiliado) ? "-" : paciente.NumAfiliado);
         }
         
         private void label3_Click(object sender, EventArgs e)
