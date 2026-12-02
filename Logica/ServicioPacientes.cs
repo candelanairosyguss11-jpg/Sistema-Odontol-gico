@@ -7,10 +7,12 @@ namespace Sistema_Odontológico
     public class ServicioPacientes
     {
         private readonly IRepositorio<Paciente> _repoPacientes;
+        private readonly ServicioUsuarios _servicioUsuarios;
 
-        public ServicioPacientes(IRepositorio<Paciente> repoPacientes)
+        public ServicioPacientes(IRepositorio<Paciente> repoPacientes, ServicioUsuarios servicioUsuarios)
         {
             _repoPacientes = repoPacientes;
+            _servicioUsuarios = servicioUsuarios;
         }
 
         public void Registrar(Paciente paciente)
@@ -21,7 +23,7 @@ namespace Sistema_Odontológico
             {
                 throw new InvalidOperationException("Ya existe un paciente con ese DNI.");
             }
-
+            ValidarDniNoEsDeUsuario(paciente.DNI);
             _repoPacientes.Agregar(paciente);
         }
 
@@ -33,7 +35,7 @@ namespace Sistema_Odontológico
             {
                 throw new InvalidOperationException("Ya existe otro paciente con ese DNI.");
             }
-
+            ValidarDniNoEsDeUsuario(paciente.DNI);
             _repoPacientes.Actualizar(paciente);
         }
 
@@ -43,6 +45,14 @@ namespace Sistema_Odontológico
             return _repoPacientes.ObtenerTodos().FirstOrDefault(p => p.DNI == dni);
         }
 
+        //
+        private void ValidarDniNoEsDeUsuario(string dni)
+        {
+            if (_servicioUsuarios.DniUsadoPorUsuario(dni))
+            {
+                throw new InvalidOperationException("Ese DNI pertenece a un odontólogo o secretario del consultorio.");
+            }
+        }
         public Paciente ObtenerPorId(int id)
         {
             return _repoPacientes.ObtenerPorId(id);
