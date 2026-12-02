@@ -44,7 +44,7 @@
             // 
             lblPacienteInfo.AutoSize = true;
             lblPacienteInfo.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblPacienteInfo.Location = new Point(280, 23);
+            lblPacienteInfo.Location = new Point(427, 57);
             lblPacienteInfo.Name = "lblPacienteInfo";
             lblPacienteInfo.Size = new Size(0, 23);
             lblPacienteInfo.TabIndex = 14;
