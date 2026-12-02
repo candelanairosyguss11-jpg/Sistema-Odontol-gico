@@ -17,26 +17,15 @@
 
         private void InitializeComponent()
         {
-            buttonVolver = new Button();
             panelCancelar = new Panel();
             lblPacienteInfo = new Label();
             dgvTurnos = new DataGridView();
+            buttonCancelar = new Button();
             textDNI = new TextBox();
             buttonBuscarDNI = new Button();
-            buttonCancelar = new Button();
             panelCancelar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
-            // 
-            // buttonVolver
-            // 
-            buttonVolver.Location = new Point(12, 12);
-            buttonVolver.Name = "buttonVolver";
-            buttonVolver.Size = new Size(136, 36);
-            buttonVolver.TabIndex = 6;
-            buttonVolver.Text = "← Volver";
-            buttonVolver.UseVisualStyleBackColor = true;
-            buttonVolver.Click += buttonVolver_Click;
             // 
             // panelCancelar
             // 
@@ -70,9 +59,20 @@
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.ReadOnly = true;
             dgvTurnos.RowHeadersVisible = false;
+            dgvTurnos.RowHeadersWidth = 51;
             dgvTurnos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvTurnos.Size = new Size(856, 425);
             dgvTurnos.TabIndex = 15;
+            // 
+            // buttonCancelar
+            // 
+            buttonCancelar.Location = new Point(686, 509);
+            buttonCancelar.Name = "buttonCancelar";
+            buttonCancelar.Size = new Size(185, 29);
+            buttonCancelar.TabIndex = 13;
+            buttonCancelar.Text = "Cancelar Turno";
+            buttonCancelar.UseVisualStyleBackColor = true;
+            buttonCancelar.Click += buttonCancelar_Click;
             // 
             // textDNI
             // 
@@ -91,23 +91,12 @@
             buttonBuscarDNI.UseVisualStyleBackColor = true;
             buttonBuscarDNI.Click += buttonBuscarDNI_Click;
             // 
-            // buttonCancelar
-            // 
-            buttonCancelar.Location = new Point(686, 509);
-            buttonCancelar.Name = "buttonCancelar";
-            buttonCancelar.Size = new Size(185, 29);
-            buttonCancelar.TabIndex = 13;
-            buttonCancelar.Text = "Cancelar Turno";
-            buttonCancelar.UseVisualStyleBackColor = true;
-            buttonCancelar.Click += buttonCancelar_Click;
-            // 
             // FormCancelarTurno
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1901, 1033);
             Controls.Add(panelCancelar);
-            Controls.Add(buttonVolver);
             Name = "FormCancelarTurno";
             Text = "FormCancelarTurno";
             Load += FormCancelarTurno_Load;
@@ -118,8 +107,6 @@
         }
 
         #endregion
-
-        private Button buttonVolver;
         private Panel panelCancelar;
         private TextBox textDNI;
         private Button buttonBuscarDNI;

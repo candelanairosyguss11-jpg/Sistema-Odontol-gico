@@ -61,7 +61,6 @@
             label1 = new Label();
             textNombre = new TextBox();
             labelPaciente = new Label();
-            ButtonVolver = new Button();
             panelAltaRapida.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numDuracion).BeginInit();
             SuspendLayout();
@@ -159,7 +158,7 @@
             label8.TabIndex = 25;
             label8.Text = "Información del Turno";
             // 
-            // dateTimePickerHora
+            // comboBoxHora
             // 
             comboBoxHora.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxHora.FormattingEnabled = true;
@@ -398,23 +397,12 @@
             labelPaciente.Text = "Datos del Paciente";
             labelPaciente.Click += labelPaciente_Click;
             // 
-            // ButtonVolver
-            // 
-            ButtonVolver.Location = new Point(12, 12);
-            ButtonVolver.Name = "ButtonVolver";
-            ButtonVolver.Size = new Size(136, 36);
-            ButtonVolver.TabIndex = 11;
-            ButtonVolver.Text = "← Volver";
-            ButtonVolver.UseVisualStyleBackColor = true;
-            ButtonVolver.Click += buttonVolver_Click;
-            // 
             // FormAgregarTurno
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             ClientSize = new Size(881, 849);
-            Controls.Add(ButtonVolver);
             Controls.Add(panelAltaRapida);
             Name = "FormAgregarTurno";
             Text = "FormAgregarTurno";
@@ -445,7 +433,6 @@
         private TextBox textNombre;
         private Label labelPaciente;
         private Button buttonBuscarDNI;
-        private Button ButtonVolver;
         private Label labelOdontologo;
         private Label labelTratamiento;
         private CheckedListBox checkedListBoxTratamientos;

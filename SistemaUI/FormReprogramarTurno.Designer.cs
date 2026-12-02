@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            buttonVolver = new Button();
             buttonBuscarDNI = new Button();
             textDNI = new TextBox();
             buttonReprogramar = new Button();
@@ -42,16 +41,6 @@
             ((System.ComponentModel.ISupportInitialize)panelReprogramar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numDuracion).BeginInit();
             SuspendLayout();
-            // 
-            // buttonVolver
-            // 
-            buttonVolver.Location = new Point(23, 12);
-            buttonVolver.Name = "buttonVolver";
-            buttonVolver.Size = new Size(136, 36);
-            buttonVolver.TabIndex = 6;
-            buttonVolver.Text = "← Volver";
-            buttonVolver.UseVisualStyleBackColor = true;
-            buttonVolver.Click += buttonVolver_Click;
             // 
             // buttonBuscarDNI
             // 
@@ -160,7 +149,6 @@
             Controls.Add(textDNI);
             Controls.Add(buttonReprogramar);
             Controls.Add(buttonBuscarDNI);
-            Controls.Add(buttonVolver);
             Name = "FormReprogramarTurno";
             Text = "FormReprogramarTurno";
             Load += FormReprogramarTurno_Load;
@@ -171,8 +159,6 @@
         }
 
         #endregion
-
-        private Button buttonVolver;
         private Button buttonBuscarDNI;
         private TextBox textDNI;
         private Button buttonReprogramar;
