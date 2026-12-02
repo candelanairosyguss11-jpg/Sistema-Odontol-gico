@@ -63,7 +63,7 @@
             // 
             // buttonReprogramar
             // 
-            buttonReprogramar.Location = new Point(804, 606);
+            buttonReprogramar.Location = new Point(818, 606);
             buttonReprogramar.Name = "buttonReprogramar";
             buttonReprogramar.Size = new Size(258, 29);
             buttonReprogramar.TabIndex = 13;
@@ -154,7 +154,7 @@
             panel1.Controls.Add(buttonBuscarDNI);
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1898, 984);
+            panel1.Size = new Size(1307, 667);
             panel1.TabIndex = 31;
             // 
             // FormReprogramarTurno

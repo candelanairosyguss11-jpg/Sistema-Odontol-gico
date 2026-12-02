@@ -29,14 +29,15 @@
             // 
             // panelCancelar
             // 
+            panelCancelar.Anchor = AnchorStyles.None;
             panelCancelar.Controls.Add(lblPacienteInfo);
             panelCancelar.Controls.Add(dgvTurnos);
             panelCancelar.Controls.Add(buttonCancelar);
             panelCancelar.Controls.Add(textDNI);
             panelCancelar.Controls.Add(buttonBuscarDNI);
-            panelCancelar.Location = new Point(153, 64);
+            panelCancelar.Location = new Point(12, 27);
             panelCancelar.Name = "panelCancelar";
-            panelCancelar.Size = new Size(906, 552);
+            panelCancelar.Size = new Size(1172, 688);
             panelCancelar.TabIndex = 7;
             // 
             // lblPacienteInfo
@@ -51,10 +52,10 @@
             // dgvTurnos
             // 
             dgvTurnos.AllowUserToAddRows = false;
-            dgvTurnos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTurnos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTurnos.BackgroundColor = Color.White;
             dgvTurnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTurnos.Location = new Point(15, 65);
+            dgvTurnos.Location = new Point(156, 102);
             dgvTurnos.MultiSelect = false;
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.ReadOnly = true;
@@ -66,7 +67,8 @@
             // 
             // buttonCancelar
             // 
-            buttonCancelar.Location = new Point(686, 509);
+            buttonCancelar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            buttonCancelar.Location = new Point(827, 546);
             buttonCancelar.Name = "buttonCancelar";
             buttonCancelar.Size = new Size(185, 29);
             buttonCancelar.TabIndex = 13;
@@ -76,14 +78,16 @@
             // 
             // textDNI
             // 
-            textDNI.Location = new Point(115, 20);
+            textDNI.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            textDNI.Location = new Point(256, 57);
             textDNI.Name = "textDNI";
             textDNI.Size = new Size(145, 27);
             textDNI.TabIndex = 12;
             // 
             // buttonBuscarDNI
             // 
-            buttonBuscarDNI.Location = new Point(15, 17);
+            buttonBuscarDNI.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            buttonBuscarDNI.Location = new Point(156, 54);
             buttonBuscarDNI.Name = "buttonBuscarDNI";
             buttonBuscarDNI.Size = new Size(94, 29);
             buttonBuscarDNI.TabIndex = 11;
