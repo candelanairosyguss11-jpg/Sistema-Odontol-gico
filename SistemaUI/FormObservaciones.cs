@@ -18,12 +18,13 @@ namespace SistemaUI
         {
             InitializeComponent();
             this.paciente = paciente;
+            Resize += (s, e) => Diseno.AjustarCentrado(this, panelCentral);
         }
 
         private void FormObservaciones_Load(object sender, EventArgs e)
         {
-            //para centar los controles
-            //CentrarControles();
+            Diseno.AjustarCentrado(this, panelCentral);
+
             historia = Servicios.Historias.ObtenerPorPaciente(paciente.Id);
             MostrarObservaciones();
         }
@@ -31,8 +32,6 @@ namespace SistemaUI
         private void MostrarObservaciones()
         {
             historia = Servicios.Historias.ObtenerPorPaciente(paciente.Id);
-            dgvNuevasObservaciones.AutoGenerateColumns = true;
-            dgvNuevasObservaciones.DataSource = null;
 
             if (historia == null)
             {
@@ -42,52 +41,41 @@ namespace SistemaUI
 
             var odontologos = Servicios.Usuarios.ObtenerOdontologos();
 
+            dgvNuevasObservaciones.AutoGenerateColumns = true;
+            dgvNuevasObservaciones.DataSource = null;
             dgvNuevasObservaciones.DataSource = historia.Observaciones
                 .OrderByDescending(o => o.Fecha)
                 .Select(o => new
                 {
-                    Fecha = o.Fecha.ToString("dd/MM/yyyy HH:mm"),
+                    Fecha = o.Fecha.ToString("dd/MM/yyyy"),
+                    Hora = o.Fecha.ToString("HH:mm"),
                     Odontologo = odontologos.FirstOrDefault(x => x.Id == o.OdontologoId)?.NombreCompleto,
                     Observacion = o.Texto
                 }).ToList();
+
+            AjustarColumnas();
         }
 
-        private void CentrarControles()
+        private void AjustarColumnas()
         {
-            if (this.Controls.Count == 0) return;
+            var g = dgvNuevasObservaciones;
+            if (g.Columns.Count == 0) return;
 
-            int minX = int.MaxValue, minY = int.MaxValue;
-            int maxX = int.MinValue, maxY = int.MinValue;
+            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
-            // 1. Obtener los límites del bloque de controles
-            foreach (Control c in this.Controls)
-            {
-                if (!c.Visible) continue;
-                if (c.Left < minX) minX = c.Left;
-                if (c.Top < minY) minY = c.Top;
-                if (c.Right > maxX) maxX = c.Right;
-                if (c.Bottom > maxY) maxY = c.Bottom;
-            }
+            // las tres primeras se ajustan a su contenido
+            g.Columns["Fecha"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            g.Columns["Hora"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            g.Columns["Odontologo"].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
 
-            int anchoBloque = maxX - minX;
-            int altoBloque = maxY - minY;
+            // la observación ocupa todo el espacio que sobra
+            g.Columns["Observacion"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            g.Columns["Observacion"].HeaderText = "Observación";
+            g.Columns["Odontologo"].HeaderText = "Odontólogo";
 
-            // 2. Calcular la nueva posición inicial centrada
-            int nuevoInicioX = (this.ClientSize.Width - anchoBloque) / 2;
-            int nuevoInicioY = (this.ClientSize.Height - altoBloque) / 2;
-
-            // 3. Calcular cuánto debe moverse cada control
-            int desplazamientoX = nuevoInicioX - minX;
-            int desplazamientoY = nuevoInicioY - minY;
-
-            // 4. Mover todos los controles manteniendo su posición relativa
-            this.SuspendLayout();
-            foreach (Control c in this.Controls)
-            {
-                c.Left += desplazamientoX;
-                c.Top += desplazamientoY;
-            }
-            this.ResumeLayout();
+            // los textos largos se parten en varias líneas en lugar de cortarse
+            g.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            g.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         }
 
         private void buttonAgregar_Click(object sender, EventArgs e)
@@ -112,6 +100,11 @@ namespace SistemaUI
 
             // BeginInvoke: AbrirFormulario destruye este form, así que se hace cuando el evento ya terminó
             BeginInvoke(new Action(() => principal?.AbrirFormulario(new FormListaPacientes())));
+        }
+
+        private void dgvNuevasObservaciones_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 

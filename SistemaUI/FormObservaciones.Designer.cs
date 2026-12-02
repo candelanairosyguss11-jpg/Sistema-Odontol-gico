@@ -29,17 +29,20 @@
         private void InitializeComponent()
         {
             buttonAgregar = new Button();
-            panel1 = new Panel();
-            label2 = new Label();
+            panelCentral = new Panel();
             dgvNuevasObservaciones = new DataGridView();
+            label2 = new Label();
             textNuevaObservacion = new TextBox();
-            panel1.SuspendLayout();
+            panelSuperior = new Panel();
+            panelCentral.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvNuevasObservaciones).BeginInit();
+            panelSuperior.SuspendLayout();
             SuspendLayout();
             // 
             // buttonAgregar
             // 
-            buttonAgregar.Location = new Point(542, 386);
+            buttonAgregar.Anchor = AnchorStyles.Right;
+            buttonAgregar.Location = new Point(1138, 97);
             buttonAgregar.Name = "buttonAgregar";
             buttonAgregar.Size = new Size(201, 29);
             buttonAgregar.TabIndex = 7;
@@ -47,65 +50,82 @@
             buttonAgregar.UseVisualStyleBackColor = true;
             buttonAgregar.Click += buttonAgregar_Click;
             // 
-            // panel1
+            // panelCentral
             // 
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(dgvNuevasObservaciones);
-            panel1.Controls.Add(textNuevaObservacion);
-            panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(800, 450);
-            panel1.TabIndex = 8;
+            panelCentral.Controls.Add(dgvNuevasObservaciones);
+            panelCentral.Controls.Add(label2);
+            panelCentral.Controls.Add(textNuevaObservacion);
+            panelCentral.Controls.Add(panelSuperior);
+            panelCentral.Dock = DockStyle.Fill;
+            panelCentral.Location = new Point(0, 0);
+            panelCentral.Name = "panelCentral";
+            panelCentral.Size = new Size(1351, 548);
+            panelCentral.TabIndex = 8;
+            // 
+            // dgvNuevasObservaciones
+            // 
+            dgvNuevasObservaciones.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvNuevasObservaciones.BackgroundColor = SystemColors.Control;
+            dgvNuevasObservaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvNuevasObservaciones.Location = new Point(0, 137);
+            dgvNuevasObservaciones.Name = "dgvNuevasObservaciones";
+            dgvNuevasObservaciones.RowHeadersVisible = false;
+            dgvNuevasObservaciones.RowHeadersWidth = 51;
+            dgvNuevasObservaciones.Size = new Size(1351, 411);
+            dgvNuevasObservaciones.TabIndex = 3;
+            dgvNuevasObservaciones.CellContentClick += dgvNuevasObservaciones_CellContentClick;
             // 
             // label2
             // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
-            label2.Location = new Point(3, 3);
+            label2.Location = new Point(3, 15);
             label2.Name = "label2";
             label2.Size = new Size(168, 20);
             label2.TabIndex = 4;
             label2.Text = "Escribir la observación : ";
             // 
-            // dgvNuevasObservaciones
-            // 
-            dgvNuevasObservaciones.BackgroundColor = SystemColors.Control;
-            dgvNuevasObservaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvNuevasObservaciones.Location = new Point(0, 45);
-            dgvNuevasObservaciones.Name = "dgvNuevasObservaciones";
-            dgvNuevasObservaciones.RowHeadersWidth = 51;
-            dgvNuevasObservaciones.Size = new Size(800, 315);
-            dgvNuevasObservaciones.TabIndex = 3;
-            // 
             // textNuevaObservacion
             // 
-            textNuevaObservacion.Location = new Point(169, 0);
+            textNuevaObservacion.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            textNuevaObservacion.Location = new Point(177, 12);
+            textNuevaObservacion.Multiline = true;
             textNuevaObservacion.Name = "textNuevaObservacion";
-            textNuevaObservacion.Size = new Size(544, 27);
+            textNuevaObservacion.Size = new Size(1095, 79);
             textNuevaObservacion.TabIndex = 2;
+            // 
+            // panelSuperior
+            // 
+            panelSuperior.Anchor = AnchorStyles.Top;
+            panelSuperior.Controls.Add(buttonAgregar);
+            panelSuperior.Location = new Point(0, 0);
+            panelSuperior.Name = "panelSuperior";
+            panelSuperior.Size = new Size(1351, 137);
+            panelSuperior.TabIndex = 5;
             // 
             // FormObservaciones
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(panel1);
-            Controls.Add(buttonAgregar);
+            ClientSize = new Size(1351, 548);
+            Controls.Add(panelCentral);
             Name = "FormObservaciones";
             Text = "FormObservaciones";
             Load += FormObservaciones_Load;
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            panelCentral.ResumeLayout(false);
+            panelCentral.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvNuevasObservaciones).EndInit();
+            panelSuperior.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
         private Button buttonAgregar;
-        private Panel panel1;
+        private Panel panelCentral;
         private Label label1;
         private TextBox textNuevaObservacion;
         private DataGridView dgvNuevasObservaciones;
         private Label label2;
+        private Panel panelSuperior;
     }
 }

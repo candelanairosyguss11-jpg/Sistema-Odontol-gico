@@ -19,16 +19,24 @@ namespace SistemaUI
         {
             InitializeComponent();
             this.paciente = paciente;
+            Resize += (s, e) => CentrarContenido();
+
+        }
+        private void CentrarContenido()
+        {
+            panelCentral.Left = Math.Max(0, (ClientSize.Width - panelCentral.Width) / 2);
+            panelCentral.Top = Math.Max(0, (ClientSize.Height - panelCentral.Height) / 2);
         }
 
         private void FormOdontograma_Load(object sender, EventArgs e)
         {
-            //para centar los controles
-            CentrarControles();
+            Diseno.AjustarCentrado(this, panelCentral);
+            CentrarContenido();
 
             comboEstado.DataSource = Enum.GetValues(typeof(EstadoPieza));
             ConstruirDientes();
             CargarHistoria();
+
         }
 
         private static readonly Dictionary<EstadoPieza, Color> colores = new()
@@ -92,45 +100,6 @@ namespace SistemaUI
             PiezaDental pieza = historia.Odontograma.FirstOrDefault(p => p.Numero == piezaElegida);
             comboEstado.SelectedItem = pieza?.Estado ?? EstadoPieza.Sano;
             textComentario.Text = pieza?.Comentario ?? "";
-        }
-
-        //
-        private void CentrarControles()
-        {
-            if (this.Controls.Count == 0) return;
-
-            int minX = int.MaxValue, minY = int.MaxValue;
-            int maxX = int.MinValue, maxY = int.MinValue;
-
-            // 1. Obtener los límites del bloque de controles
-            foreach (Control c in this.Controls)
-            {
-                if (!c.Visible) continue;
-                if (c.Left < minX) minX = c.Left;
-                if (c.Top < minY) minY = c.Top;
-                if (c.Right > maxX) maxX = c.Right;
-                if (c.Bottom > maxY) maxY = c.Bottom;
-            }
-
-            int anchoBloque = maxX - minX;
-            int altoBloque = maxY - minY;
-
-            // 2. Calcular la nueva posición inicial centrada
-            int nuevoInicioX = (this.ClientSize.Width - anchoBloque) / 2;
-            int nuevoInicioY = (this.ClientSize.Height - altoBloque) / 2;
-
-            // 3. Calcular cuánto debe moverse cada control
-            int desplazamientoX = nuevoInicioX - minX;
-            int desplazamientoY = nuevoInicioY - minY;
-
-            // 4. Mover todos los controles manteniendo su posición relativa
-            this.SuspendLayout();
-            foreach (Control c in this.Controls)
-            {
-                c.Left += desplazamientoX;
-                c.Top += desplazamientoY;
-            }
-            this.ResumeLayout();
         }
 
         private void textComentario_TextChanged(object sender, EventArgs e)

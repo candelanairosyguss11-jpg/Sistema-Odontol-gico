@@ -36,13 +36,17 @@
             buttonGuardarPieza = new Button();
             label2 = new Label();
             label3 = new Label();
+            panelCentral = new Panel();
+            panelEdicion = new Panel();
+            panelCentral.SuspendLayout();
+            panelEdicion.SuspendLayout();
             SuspendLayout();
             // 
             // panelDientes
             // 
-            panelDientes.Location = new Point(24, 69);
+            panelDientes.Location = new Point(11, 20);
             panelDientes.Name = "panelDientes";
-            panelDientes.Size = new Size(830, 150);
+            panelDientes.Size = new Size(847, 150);
             panelDientes.TabIndex = 7;
             panelDientes.Paint += panelDientes_Paint;
             // 
@@ -56,7 +60,7 @@
             // 
             // textComentario
             // 
-            textComentario.Location = new Point(485, 228);
+            textComentario.Location = new Point(458, 10);
             textComentario.Name = "textComentario";
             textComentario.Size = new Size(234, 27);
             textComentario.TabIndex = 2;
@@ -66,7 +70,7 @@
             // 
             comboEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             comboEstado.FormattingEnabled = true;
-            comboEstado.Location = new Point(194, 227);
+            comboEstado.Location = new Point(185, 9);
             comboEstado.Name = "comboEstado";
             comboEstado.Size = new Size(151, 28);
             comboEstado.TabIndex = 1;
@@ -75,7 +79,7 @@
             // labelPieza
             // 
             labelPieza.AutoSize = true;
-            labelPieza.Location = new Point(24, 231);
+            labelPieza.Location = new Point(8, 12);
             labelPieza.Name = "labelPieza";
             labelPieza.Size = new Size(48, 20);
             labelPieza.TabIndex = 0;
@@ -83,7 +87,7 @@
             // 
             // buttonGuardarPieza
             // 
-            buttonGuardarPieza.Location = new Point(751, 274);
+            buttonGuardarPieza.Location = new Point(700, 48);
             buttonGuardarPieza.Name = "buttonGuardarPieza";
             buttonGuardarPieza.Size = new Size(94, 29);
             buttonGuardarPieza.TabIndex = 8;
@@ -94,7 +98,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(385, 231);
+            label2.Location = new Point(358, 13);
             label2.Name = "label2";
             label2.Size = new Size(94, 20);
             label2.TabIndex = 10;
@@ -103,29 +107,48 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(127, 231);
+            label3.Location = new Point(118, 12);
             label3.Name = "label3";
             label3.Size = new Size(61, 20);
             label3.TabIndex = 11;
             label3.Text = "Estado :";
             label3.Click += label3_Click;
             // 
+            // panelCentral
+            // 
+            panelCentral.Controls.Add(panelEdicion);
+            panelCentral.Controls.Add(panelDientes);
+            panelCentral.Location = new Point(13, -2);
+            panelCentral.Name = "panelCentral";
+            panelCentral.Size = new Size(878, 326);
+            panelCentral.TabIndex = 12;
+            // 
+            // panelEdicion
+            // 
+            panelEdicion.Controls.Add(label3);
+            panelEdicion.Controls.Add(labelPieza);
+            panelEdicion.Controls.Add(buttonGuardarPieza);
+            panelEdicion.Controls.Add(textComentario);
+            panelEdicion.Controls.Add(label2);
+            panelEdicion.Controls.Add(comboEstado);
+            panelEdicion.Location = new Point(3, 176);
+            panelEdicion.Name = "panelEdicion";
+            panelEdicion.Size = new Size(875, 81);
+            panelEdicion.TabIndex = 13;
+            // 
             // FormOdontograma
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(896, 450);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(textComentario);
             Controls.Add(label1);
-            Controls.Add(buttonGuardarPieza);
-            Controls.Add(panelDientes);
-            Controls.Add(labelPieza);
-            Controls.Add(comboEstado);
+            Controls.Add(panelCentral);
             Name = "FormOdontograma";
             Text = "FormOdontograma";
             Load += FormOdontograma_Load;
+            panelCentral.ResumeLayout(false);
+            panelEdicion.ResumeLayout(false);
+            panelEdicion.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -139,5 +162,7 @@
         private Label label1;
         private Label label2;
         private Label label3;
+        private Panel panelCentral;
+        private Panel panelEdicion;
     }
 }

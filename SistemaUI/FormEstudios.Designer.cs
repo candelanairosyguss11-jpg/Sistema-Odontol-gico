@@ -28,85 +28,80 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
+            panelCentral = new Panel();
             label1 = new Label();
-            buttonAbrir = new Button();
             dgvEstudios = new DataGridView();
             textComentario = new TextBox();
             textEnlace = new TextBox();
             buttonAgregar = new Button();
             comboTipo = new ComboBox();
             buttonAdjuntar = new Button();
-            panel1.SuspendLayout();
+            panelSuperior = new Panel();
+            panel3 = new Panel();
+            buttonAbrir = new Button();
+            panelCentral.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvEstudios).BeginInit();
+            panelSuperior.SuspendLayout();
+            panel3.SuspendLayout();
             SuspendLayout();
             // 
-            // panel1
+            // panelCentral
             // 
-            panel1.Controls.Add(label1);
-            panel1.Controls.Add(buttonAbrir);
-            panel1.Controls.Add(dgvEstudios);
-            panel1.Controls.Add(textComentario);
-            panel1.Controls.Add(textEnlace);
-            panel1.Controls.Add(buttonAgregar);
-            panel1.Controls.Add(comboTipo);
-            panel1.Controls.Add(buttonAdjuntar);
-            panel1.Dock = DockStyle.Fill;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(800, 450);
-            panel1.TabIndex = 7;
-            panel1.Paint += panel1_Paint;
+            panelCentral.Anchor = AnchorStyles.None;
+            panelCentral.Controls.Add(label1);
+            panelCentral.Controls.Add(dgvEstudios);
+            panelCentral.Controls.Add(comboTipo);
+            panelCentral.Controls.Add(panelSuperior);
+            panelCentral.Controls.Add(panel3);
+            panelCentral.Location = new Point(3, 0);
+            panelCentral.Name = "panelCentral";
+            panelCentral.Size = new Size(964, 450);
+            panelCentral.TabIndex = 7;
+            panelCentral.Paint += panel1_Paint;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(3, 3);
+            label1.Location = new Point(12, 15);
             label1.Name = "label1";
             label1.Size = new Size(119, 20);
             label1.TabIndex = 16;
             label1.Text = "Tipo de archivo :";
-            // 
-            // buttonAbrir
-            // 
-            buttonAbrir.Location = new Point(589, 310);
-            buttonAbrir.Name = "buttonAbrir";
-            buttonAbrir.Size = new Size(144, 29);
-            buttonAbrir.TabIndex = 11;
-            buttonAbrir.Text = "Abrir seleccionado";
-            buttonAbrir.UseVisualStyleBackColor = true;
-            buttonAbrir.Click += buttonAbrir_Click;
+            label1.Click += label1_Click;
             // 
             // dgvEstudios
             // 
             dgvEstudios.AllowUserToAddRows = false;
+            dgvEstudios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEstudios.BackgroundColor = SystemColors.Control;
             dgvEstudios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEstudios.Location = new Point(167, 116);
+            dgvEstudios.Dock = DockStyle.Fill;
+            dgvEstudios.Location = new Point(0, 74);
             dgvEstudios.Name = "dgvEstudios";
             dgvEstudios.ReadOnly = true;
+            dgvEstudios.RowHeadersVisible = false;
             dgvEstudios.RowHeadersWidth = 51;
             dgvEstudios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEstudios.Size = new Size(542, 188);
+            dgvEstudios.Size = new Size(964, 297);
             dgvEstudios.TabIndex = 13;
             // 
             // textComentario
             // 
-            textComentario.Location = new Point(312, 37);
+            textComentario.Location = new Point(341, 15);
             textComentario.Name = "textComentario";
             textComentario.Size = new Size(125, 27);
             textComentario.TabIndex = 14;
             // 
             // textEnlace
             // 
-            textEnlace.Location = new Point(312, 73);
+            textEnlace.Location = new Point(665, 17);
             textEnlace.Name = "textEnlace";
             textEnlace.Size = new Size(125, 27);
             textEnlace.TabIndex = 12;
             // 
             // buttonAgregar
             // 
-            buttonAgregar.Location = new Point(457, 73);
+            buttonAgregar.Location = new Point(796, 17);
             buttonAgregar.Name = "buttonAgregar";
             buttonAgregar.Size = new Size(148, 29);
             buttonAgregar.TabIndex = 10;
@@ -118,14 +113,14 @@
             // 
             comboTipo.DropDownStyle = ComboBoxStyle.DropDownList;
             comboTipo.FormattingEnabled = true;
-            comboTipo.Location = new Point(128, 0);
+            comboTipo.Location = new Point(140, 12);
             comboTipo.Name = "comboTipo";
             comboTipo.Size = new Size(151, 28);
             comboTipo.TabIndex = 8;
             // 
             // buttonAdjuntar
             // 
-            buttonAdjuntar.Location = new Point(457, 35);
+            buttonAdjuntar.Location = new Point(472, 15);
             buttonAdjuntar.Name = "buttonAdjuntar";
             buttonAdjuntar.Size = new Size(148, 29);
             buttonAdjuntar.TabIndex = 9;
@@ -133,23 +128,58 @@
             buttonAdjuntar.UseVisualStyleBackColor = true;
             buttonAdjuntar.Click += buttonAdjuntar_Click;
             // 
+            // panelSuperior
+            // 
+            panelSuperior.Controls.Add(textComentario);
+            panelSuperior.Controls.Add(buttonAdjuntar);
+            panelSuperior.Controls.Add(textEnlace);
+            panelSuperior.Controls.Add(buttonAgregar);
+            panelSuperior.Dock = DockStyle.Top;
+            panelSuperior.Location = new Point(0, 0);
+            panelSuperior.Name = "panelSuperior";
+            panelSuperior.Size = new Size(964, 74);
+            panelSuperior.TabIndex = 17;
+            // 
+            // panel3
+            // 
+            panel3.Controls.Add(buttonAbrir);
+            panel3.Dock = DockStyle.Bottom;
+            panel3.Location = new Point(0, 371);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(964, 79);
+            panel3.TabIndex = 18;
+            // 
+            // buttonAbrir
+            // 
+            buttonAbrir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonAbrir.Location = new Point(808, 6);
+            buttonAbrir.Name = "buttonAbrir";
+            buttonAbrir.Size = new Size(144, 29);
+            buttonAbrir.TabIndex = 11;
+            buttonAbrir.Text = "Abrir seleccionado";
+            buttonAbrir.UseVisualStyleBackColor = true;
+            buttonAbrir.Click += buttonAbrir_Click;
+            // 
             // FormEstudios
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(panel1);
+            ClientSize = new Size(979, 450);
+            Controls.Add(panelCentral);
             Name = "FormEstudios";
             Text = "FormEstudios";
             Load += FormEstudios_Load;
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            panelCentral.ResumeLayout(false);
+            panelCentral.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvEstudios).EndInit();
+            panelSuperior.ResumeLayout(false);
+            panelSuperior.PerformLayout();
+            panel3.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
-        private Panel panel1;
+        private Panel panelCentral;
         private ComboBox comboTipo;
         private Button buttonAdjuntar;
         private Button buttonAgregar;
@@ -158,5 +188,7 @@
         private TextBox textComentario;
         private TextBox textEnlace;
         private Label label1;
+        private Panel panelSuperior;
+        private Panel panel3;
     }
 }
