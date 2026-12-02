@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            buttonVolver = new Button();
             buttonAgregar = new Button();
             panel1 = new Panel();
             label2 = new Label();
@@ -37,16 +36,6 @@
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvNuevasObservaciones).BeginInit();
             SuspendLayout();
-            // 
-            // buttonVolver
-            // 
-            buttonVolver.Location = new Point(12, 12);
-            buttonVolver.Name = "buttonVolver";
-            buttonVolver.Size = new Size(136, 36);
-            buttonVolver.TabIndex = 6;
-            buttonVolver.Text = "← Volver";
-            buttonVolver.UseVisualStyleBackColor = true;
-            buttonVolver.Click += buttonVolver_Click;
             // 
             // buttonAgregar
             // 
@@ -101,7 +90,6 @@
             ClientSize = new Size(800, 450);
             Controls.Add(panel1);
             Controls.Add(buttonAgregar);
-            Controls.Add(buttonVolver);
             Name = "FormObservaciones";
             Text = "FormObservaciones";
             Load += FormObservaciones_Load;
@@ -112,8 +100,6 @@
         }
 
         #endregion
-
-        private Button buttonVolver;
         private Button buttonAgregar;
         private Panel panel1;
         private Label label1;

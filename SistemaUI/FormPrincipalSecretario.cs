@@ -109,6 +109,12 @@ namespace SistemaUI
 
         private void buttonCerrar_Click(object sender, EventArgs e)
         {
+            var respuesta = MessageBox.Show("¿Deseás cerrar la sesión?", "Cerrar sesión",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (respuesta != DialogResult.Yes) return;
+
+            Sesion.Cerrar();
             this.Close();
         }
 

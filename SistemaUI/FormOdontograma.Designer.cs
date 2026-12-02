@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            buttonVolver = new Button();
             panelDientes = new Panel();
             label1 = new Label();
             textComentario = new TextBox();
@@ -38,15 +37,6 @@
             label2 = new Label();
             label3 = new Label();
             SuspendLayout();
-            // 
-            // buttonVolver
-            // 
-            buttonVolver.Location = new Point(12, 12);
-            buttonVolver.Name = "buttonVolver";
-            buttonVolver.Size = new Size(136, 36);
-            buttonVolver.TabIndex = 6;
-            buttonVolver.Text = "← Volver";
-            buttonVolver.UseVisualStyleBackColor = true;
             // 
             // panelDientes
             // 
@@ -133,7 +123,6 @@
             Controls.Add(panelDientes);
             Controls.Add(labelPieza);
             Controls.Add(comboEstado);
-            Controls.Add(buttonVolver);
             Name = "FormOdontograma";
             Text = "FormOdontograma";
             Load += FormOdontograma_Load;
@@ -142,8 +131,6 @@
         }
 
         #endregion
-
-        private Button buttonVolver;
         private Panel panelDientes;
         private TextBox textComentario;
         private ComboBox comboEstado;

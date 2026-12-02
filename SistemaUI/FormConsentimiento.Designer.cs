@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            buttonVolver = new Button();
             panel1 = new Panel();
             label1 = new Label();
             buttonAbrir = new Button();
@@ -39,15 +38,6 @@
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvConsentimientos).BeginInit();
             SuspendLayout();
-            // 
-            // buttonVolver
-            // 
-            buttonVolver.Location = new Point(12, 12);
-            buttonVolver.Name = "buttonVolver";
-            buttonVolver.Size = new Size(136, 36);
-            buttonVolver.TabIndex = 6;
-            buttonVolver.Text = "← Volver";
-            buttonVolver.UseVisualStyleBackColor = true;
             // 
             // panel1
             // 
@@ -126,7 +116,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(panel1);
-            Controls.Add(buttonVolver);
             Name = "FormConsentimiento";
             Text = "FormConsentimiento";
             Load += FormConsentimiento_Load;
@@ -137,8 +126,6 @@
         }
 
         #endregion
-
-        private Button buttonVolver;
         private Panel panel1;
         private Button buttonAbrir;
         private DataGridView dgvConsentimientos;
