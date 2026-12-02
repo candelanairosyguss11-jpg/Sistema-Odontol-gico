@@ -39,21 +39,21 @@
             // 
             // buttonAgregarturno
             // 
-            buttonAgregarturno.Location = new Point(0, 47);
+            buttonAgregarturno.Location = new Point(0, 91);
             buttonAgregarturno.Name = "buttonAgregarturno";
             buttonAgregarturno.Size = new Size(204, 54);
             buttonAgregarturno.TabIndex = 0;
-            buttonAgregarturno.Text = "+Agendar";
+            buttonAgregarturno.Text = "📆 Agendar";
             buttonAgregarturno.UseVisualStyleBackColor = true;
             buttonAgregarturno.Click += button1_Click;
             // 
             // buttonreprogramarTurno
             // 
-            buttonreprogramarTurno.Location = new Point(0, 107);
+            buttonreprogramarTurno.Location = new Point(0, 242);
             buttonreprogramarTurno.Name = "buttonreprogramarTurno";
             buttonreprogramarTurno.Size = new Size(204, 54);
             buttonreprogramarTurno.TabIndex = 1;
-            buttonreprogramarTurno.Text = "Reprogramar";
+            buttonreprogramarTurno.Text = "🕑 Reprogramar";
             buttonreprogramarTurno.UseVisualStyleBackColor = true;
             buttonreprogramarTurno.Click += button2_Click;
             // 
@@ -63,7 +63,7 @@
             buttonCancelarTurno.Name = "buttonCancelarTurno";
             buttonCancelarTurno.Size = new Size(204, 54);
             buttonCancelarTurno.TabIndex = 2;
-            buttonCancelarTurno.Text = "Cancelar";
+            buttonCancelarTurno.Text = "✕ Cancelar";
             buttonCancelarTurno.UseVisualStyleBackColor = true;
             buttonCancelarTurno.Click += buttonCancelarTurno_Click;
             // 

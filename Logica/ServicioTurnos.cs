@@ -8,7 +8,7 @@ namespace Sistema_Odontológico
     {
         private static readonly TimeSpan HoraApertura = TimeSpan.FromHours(8); //solo desde las 8hs
         private static readonly TimeSpan HoraCierre = TimeSpan.FromHours(21); //solo hasta las 21hs
-        public const int BloqueMinutos = 15;
+        public const int BloqueMinutos = 30;
 
         private readonly IRepositorio<Turno> _repoTurnos;
         private readonly ServicioPacientes _servicioPacientes;
