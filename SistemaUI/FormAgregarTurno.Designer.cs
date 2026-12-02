@@ -35,7 +35,7 @@
             comboBoxObraSocial = new ComboBox();
             label9 = new Label();
             label8 = new Label();
-            dateTimePickerHora = new DateTimePicker();
+            comboBoxHora = new ComboBox();
             labelDuracion = new Label();
             numDuracion = new NumericUpDown();
             label7 = new Label();
@@ -81,7 +81,7 @@
             panelAltaRapida.Controls.Add(comboBoxObraSocial);
             panelAltaRapida.Controls.Add(label9);
             panelAltaRapida.Controls.Add(label8);
-            panelAltaRapida.Controls.Add(dateTimePickerHora);
+            panelAltaRapida.Controls.Add(comboBoxHora);
             panelAltaRapida.Controls.Add(labelDuracion);
             panelAltaRapida.Controls.Add(textDNI);
             panelAltaRapida.Controls.Add(numDuracion);
@@ -161,12 +161,12 @@
             // 
             // dateTimePickerHora
             // 
-            dateTimePickerHora.Format = DateTimePickerFormat.Time;
-            dateTimePickerHora.Location = new Point(137, 285);
-            dateTimePickerHora.Name = "dateTimePickerHora";
-            dateTimePickerHora.ShowUpDown = true;
-            dateTimePickerHora.Size = new Size(250, 27);
-            dateTimePickerHora.TabIndex = 24;
+            comboBoxHora.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxHora.FormattingEnabled = true;
+            comboBoxHora.Location = new Point(137, 285);
+            comboBoxHora.Name = "comboBoxHora";
+            comboBoxHora.Size = new Size(150, 28);
+            comboBoxHora.TabIndex = 24;
             // 
             // labelDuracion
             // 
@@ -208,7 +208,7 @@
             buttonBuscarDNI.TabIndex = 8;
             buttonBuscarDNI.Text = "Buscar DNI";
             buttonBuscarDNI.UseVisualStyleBackColor = true;
-            buttonBuscarDNI.Click += buttonBuscarDNI_Click_1;
+            buttonBuscarDNI.Click += buttonBuscarDNI_Click;
             // 
             // labelFechaTurno
             // 
@@ -412,6 +412,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             ClientSize = new Size(881, 849);
             Controls.Add(ButtonVolver);
             Controls.Add(panelAltaRapida);
@@ -454,7 +455,7 @@
         private Label label7;
         private Label labelDuracion;
         private NumericUpDown numDuracion;
-        private DateTimePicker dateTimePickerHora;
+        private ComboBox comboBoxHora;
         private Label label8;
         private Label label9;
         private TextBox textNumAfiliado;

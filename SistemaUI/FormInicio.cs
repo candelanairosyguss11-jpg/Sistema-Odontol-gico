@@ -10,6 +10,7 @@ namespace SistemaUI
     public partial class FormInicio : Form
     {
         private const int HoraInicio = 8, HoraFin = 21;
+        private const int AlturaFila = 26;
         private readonly CultureInfo cultura = new CultureInfo("es-AR");
         private readonly Odontologo odontologoFijo;
         private DateTime semanaInicio;
@@ -74,19 +75,36 @@ namespace SistemaUI
         {
             grilla.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             grilla.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            grilla.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            grilla.DefaultCellStyle.WrapMode = DataGridViewTriState.False; // una línea por bloque
 
             grilla.Columns.Clear();
             for (int i = 0; i < 7; i++)
-                grilla.Columns.Add(new DataGridViewTextBoxColumn
-                { SortMode = DataGridViewColumnSortMode.NotSortable });
+            {
+                DataGridViewTextBoxColumn columna = new DataGridViewTextBoxColumn();
+                columna.SortMode = DataGridViewColumnSortMode.NotSortable;
+                grilla.Columns.Add(columna);
+            }
 
             grilla.Rows.Clear();
-            for (int h = HoraInicio; h <= HoraFin; h++)
+            int totalFilas = (HoraFin - HoraInicio) * 60 / ServicioTurnos.BloqueMinutos;
+
+            for (int i = 0; i < totalFilas; i++)
             {
+                int minutos = i * ServicioTurnos.BloqueMinutos;
+                int hora = HoraInicio + minutos / 60;
+                int minuto = minutos % 60;
+
                 int idx = grilla.Rows.Add();
-                grilla.Rows[idx].Height = 50;
-                grilla.Rows[idx].HeaderCell.Value = $"{h}:00";
+                grilla.Rows[idx].Height = AlturaFila;
+
+                if (minuto == 0)
+                {
+                    grilla.Rows[idx].HeaderCell.Value = hora + ":00";
+                }
+                else
+                {
+                    grilla.Rows[idx].HeaderCell.Value = ":" + minuto.ToString("00");
+                }
             }
         }
 
@@ -124,15 +142,21 @@ namespace SistemaUI
         private void CargarTurnos()
         {
             foreach (DataGridViewRow fila in grilla.Rows)
+            {
                 foreach (DataGridViewCell c in fila.Cells)
                 {
                     c.Value = null;
                     c.Tag = null;
+                    c.ToolTipText = string.Empty;
                     c.Style.BackColor = Color.White;
                 }
+            }
 
             int odontologoId = ObtenerOdontologoSeleccionadoId();
-            if (odontologoId <= 0) return;
+            if (odontologoId <= 0)
+            {
+                return;
+            }
 
             for (int i = 0; i < 7; i++)
             {
@@ -141,39 +165,68 @@ namespace SistemaUI
 
                 foreach (var turno in turnosDelDia)
                 {
-                    var paciente = Servicios.Pacientes.ObtenerPorId(turno.PacienteId);
-                    string nombrePaciente = paciente != null ? paciente.NombreCompleto : $"Paciente #{turno.PacienteId}";
-                    string tratamientos = Servicios.Turnos.ObtenerTextoTratamientos(turno);
-                    string texto = $"{turno.Inicio:HH:mm} - {nombrePaciente}\n({tratamientos})";
-
-                    Color color = turno.Estado switch
+                    Paciente paciente = Servicios.Pacientes.ObtenerPorId(turno.PacienteId);
+                    string nombrePaciente = "Paciente #" + turno.PacienteId;
+                    if (paciente != null)
                     {
-                        EstadoTurno.Asistio => Color.LightGreen,
-                        EstadoTurno.NoAsistio => Color.LightCoral,
-                        _ => Color.LightSkyBlue
-                    };
+                        nombrePaciente = paciente.NombreCompleto;
+                    }
 
-                    MostrarTurno(turno, texto, color);
+                    string tratamientos = Servicios.Turnos.ObtenerTextoTratamientos(turno);
+                    MostrarTurno(turno, nombrePaciente, tratamientos);
                 }
             }
         }
 
-        private void MostrarTurno(Turno turno, string texto, Color color)
+        private void MostrarTurno(Turno turno, string paciente, string tratamientos)
         {
-            int col = (int)turno.Inicio.DayOfWeek;
-            int filaInicio = turno.Inicio.Hour - HoraInicio;
-            int bloques = Math.Max(1, (int)Math.Ceiling(turno.DuracionMinutos / 60.0));
+            int columna = (int)turno.Inicio.DayOfWeek;
+            int minutosDesdeApertura = (turno.Inicio.Hour - HoraInicio) * 60 + turno.Inicio.Minute;
+            int filaInicio = minutosDesdeApertura / ServicioTurnos.BloqueMinutos;
+            int bloques = (int)Math.Ceiling(turno.DuracionMinutos / (double)ServicioTurnos.BloqueMinutos);
+
+            string texto = turno.Inicio.ToString("HH:mm") + " " + paciente + " (" + tratamientos + ")";
+            string detalle = turno.Inicio.ToString("HH:mm") + " - " + turno.Fin.ToString("HH:mm") + "\n" + paciente + "\n" + tratamientos + "\nEstado: " + turno.Estado;
+            Color color = ColorDelTurno(turno.Estado);
 
             for (int b = 0; b < bloques; b++)
             {
                 int fila = filaInicio + b;
-                if (fila < 0 || fila >= grilla.Rows.Count) continue;
+                if (fila < 0 || fila >= grilla.Rows.Count)
+                {
+                    continue;
+                }
 
-                var celda = grilla.Rows[fila].Cells[col];
-                celda.Value = b == 0 ? texto : "↳ (continúa)";
+                DataGridViewCell celda = grilla.Rows[fila].Cells[columna];
+
+                if (b == 0)
+                {
+                    celda.Value = texto;
+                }
+                else
+                {
+                    celda.Value = string.Empty;
+                }
+
                 celda.Tag = turno;
+                celda.ToolTipText = detalle;
                 celda.Style.BackColor = color;
             }
+        }
+
+        private Color ColorDelTurno(EstadoTurno estado)
+        {
+            if (estado == EstadoTurno.Asistio)
+            {
+                return Color.LightGreen;
+            }
+
+            if (estado == EstadoTurno.NoAsistio)
+            {
+                return Color.LightCoral;
+            }
+
+            return Color.LightSkyBlue;
         }
 
         private void btnAnt_Click(object sender, EventArgs e) => IrASemana(semanaInicio.AddDays(-7));
