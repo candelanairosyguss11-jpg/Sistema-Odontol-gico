@@ -47,9 +47,10 @@
             panel1.Controls.Add(textComentario);
             panel1.Controls.Add(comboTratamientos);
             panel1.Controls.Add(buttonAdjuntar);
-            panel1.Location = new Point(27, 54);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(746, 342);
+            panel1.Size = new Size(800, 450);
             panel1.TabIndex = 8;
             // 
             // label1

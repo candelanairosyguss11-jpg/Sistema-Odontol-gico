@@ -51,9 +51,10 @@
             panel1.Controls.Add(buttonAgregar);
             panel1.Controls.Add(comboTipo);
             panel1.Controls.Add(buttonAdjuntar);
-            panel1.Location = new Point(28, 76);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(746, 342);
+            panel1.Size = new Size(800, 450);
             panel1.TabIndex = 7;
             // 
             // label1

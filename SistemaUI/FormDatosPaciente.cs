@@ -33,7 +33,7 @@ namespace SistemaUI
             label5.Text = "Obra Social: " + (string.IsNullOrWhiteSpace(paciente.ObraSocial) ? "-" : paciente.ObraSocial);
             label7.Text = "Num. de Afiliado: " + (string.IsNullOrWhiteSpace(paciente.NumAfiliado) ? "-" : paciente.NumAfiliado);
         }
-        
+
         private void label3_Click(object sender, EventArgs e)
         {
 
@@ -89,6 +89,16 @@ namespace SistemaUI
         }
 
         private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
         {
 
         }

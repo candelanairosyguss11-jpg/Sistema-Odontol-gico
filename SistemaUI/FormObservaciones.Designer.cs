@@ -52,9 +52,10 @@
             panel1.Controls.Add(label2);
             panel1.Controls.Add(dgvNuevasObservaciones);
             panel1.Controls.Add(textNuevaObservacion);
-            panel1.Location = new Point(21, 65);
+            panel1.Dock = DockStyle.Fill;
+            panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(713, 311);
+            panel1.Size = new Size(800, 450);
             panel1.TabIndex = 8;
             // 
             // label2
@@ -73,7 +74,7 @@
             dgvNuevasObservaciones.Location = new Point(0, 45);
             dgvNuevasObservaciones.Name = "dgvNuevasObservaciones";
             dgvNuevasObservaciones.RowHeadersWidth = 51;
-            dgvNuevasObservaciones.Size = new Size(713, 263);
+            dgvNuevasObservaciones.Size = new Size(800, 315);
             dgvNuevasObservaciones.TabIndex = 3;
             // 
             // textNuevaObservacion
