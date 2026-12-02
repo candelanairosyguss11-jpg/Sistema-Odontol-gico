@@ -88,14 +88,20 @@ namespace Sistema_Odontológico
             return _repoSecretarios.ObtenerTodos().OrderBy(s => s.Apellido).ToList();
         }
 
-        private bool ExisteDni(string dni)
+        //
+        public bool DniUsadoPorUsuario(string dni)
         {
-            dni = Validador.NormalizarDni(dni);
-            bool enOdontologos = _repoOdontologos.ObtenerTodos().Any(u => u.DNI == dni);
-            bool enSecretarios = _repoSecretarios.ObtenerTodos().Any(u => u.DNI == dni);
-
-            return enOdontologos || enSecretarios;
+            string normalizado = Validador.NormalizarDni(dni);
+            return _repoOdontologos.ObtenerTodos().Any(o => o.DNI == normalizado)
+                || _repoSecretarios.ObtenerTodos().Any(s => s.DNI == normalizado);
         }
+
+        public bool DniUsadoPorPaciente(string dni)
+        {
+            string normalizado = Validador.NormalizarDni(dni);
+            return _repoPacientes.ObtenerTodos().Any(p => p.DNI == normalizado);
+        }
+
         private void ValidarNuevoUsuario(Usuario usuario) //sirve para no escribir lo mismo para odontologo y secretario por si luego se debe realizar una modificación en las condiciones, esto te permite hacerlo en un solo lugar
         {
             if (string.IsNullOrWhiteSpace(usuario.Nombre) || string.IsNullOrWhiteSpace(usuario.Apellido) ||
@@ -110,9 +116,14 @@ namespace Sistema_Odontológico
                 throw new InvalidOperationException("El usuario no tiene una contraseña establecida.");
             }
 
-            if (ExisteDni(usuario.DNI))
+            if (DniUsadoPorUsuario(usuario.DNI))
             {
                 throw new InvalidOperationException("Ya existe un usuario con ese DNI.");
+            }
+
+            if (DniUsadoPorPaciente(usuario.DNI))
+            {
+                throw new InvalidOperationException("Ese DNI ya está registrado como paciente.");
             }
         }
 
@@ -140,18 +151,6 @@ namespace Sistema_Odontológico
             _repoSecretarios.Actualizar(secretario);
         }
 
-        //
-        public bool DniUsadoPorUsuario(string dni)
-        {
-            string normalizado = Validador.NormalizarDni(dni);
-            return _repoOdontologos.ObtenerTodos().Any(o => o.DNI == normalizado)
-                || _repoSecretarios.ObtenerTodos().Any(s => s.DNI == normalizado);
-        }
-
-        public bool DniUsadoPorPaciente(string dni)
-        {
-            string normalizado = Validador.NormalizarDni(dni);
-            return _repoPacientes.ObtenerTodos().Any(p => p.DNI == normalizado);
-        }
+        
     }
 }

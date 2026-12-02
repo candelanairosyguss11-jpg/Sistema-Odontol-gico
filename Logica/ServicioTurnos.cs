@@ -8,6 +8,7 @@ namespace Sistema_Odontológico
     {
         private static readonly TimeSpan HoraApertura = TimeSpan.FromHours(8); //solo desde las 8hs
         private static readonly TimeSpan HoraCierre = TimeSpan.FromHours(21); //solo hasta las 21hs
+        public const int BloqueMinutos = 15;
 
         private readonly IRepositorio<Turno> _repoTurnos;
         private readonly ServicioPacientes _servicioPacientes;
@@ -129,6 +130,13 @@ namespace Sistema_Odontológico
             {
                 throw new InvalidOperationException($"La duración del turno es muy corta (al menos {Turno.DuracionMinima} minutos).");
             }
+            //
+            long bloque = TimeSpan.FromMinutes(BloqueMinutos).Ticks;
+            if (turno.Inicio.TimeOfDay.Ticks % bloque != 0)
+            {
+                throw new ArgumentException("Los turnos deben empezar en horarios de 15 minutos (:00, :15, :30 o :45).");
+            }
+
             if (turno.Inicio < DateTime.Now)
             {
                 throw new InvalidOperationException("No se puede agendar un turno en el pasado.");
