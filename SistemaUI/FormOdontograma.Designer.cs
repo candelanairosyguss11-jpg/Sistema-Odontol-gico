@@ -54,6 +54,7 @@
             panelDientes.Name = "panelDientes";
             panelDientes.Size = new Size(830, 150);
             panelDientes.TabIndex = 7;
+            panelDientes.Paint += panelDientes_Paint;
             // 
             // label1
             // 

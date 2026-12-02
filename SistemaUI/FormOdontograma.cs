@@ -163,5 +163,10 @@ namespace SistemaUI
         {
 
         }
+
+        private void panelDientes_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
