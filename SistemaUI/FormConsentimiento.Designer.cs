@@ -30,12 +30,12 @@
         {
             buttonVolver = new Button();
             panel1 = new Panel();
+            label1 = new Label();
             buttonAbrir = new Button();
             dgvConsentimientos = new DataGridView();
             textComentario = new TextBox();
             comboTratamientos = new ComboBox();
             buttonAdjuntar = new Button();
-            label1 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvConsentimientos).BeginInit();
             SuspendLayout();
@@ -62,6 +62,15 @@
             panel1.Size = new Size(746, 342);
             panel1.TabIndex = 8;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(0, 6);
+            label1.Name = "label1";
+            label1.Size = new Size(149, 20);
+            label1.TabIndex = 15;
+            label1.Text = "Tipo de tratamiento :";
+            // 
             // buttonAbrir
             // 
             buttonAbrir.Location = new Point(589, 310);
@@ -74,11 +83,14 @@
             // 
             // dgvConsentimientos
             // 
+            dgvConsentimientos.AllowUserToAddRows = false;
             dgvConsentimientos.BackgroundColor = SystemColors.Control;
             dgvConsentimientos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvConsentimientos.Location = new Point(95, 84);
             dgvConsentimientos.Name = "dgvConsentimientos";
+            dgvConsentimientos.ReadOnly = true;
             dgvConsentimientos.RowHeadersWidth = 51;
+            dgvConsentimientos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvConsentimientos.Size = new Size(542, 211);
             dgvConsentimientos.TabIndex = 13;
             // 
@@ -107,15 +119,6 @@
             buttonAdjuntar.Text = "Adjuntar archivo";
             buttonAdjuntar.UseVisualStyleBackColor = true;
             buttonAdjuntar.Click += buttonAdjuntar_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(0, 6);
-            label1.Name = "label1";
-            label1.Size = new Size(149, 20);
-            label1.TabIndex = 15;
-            label1.Text = "Tipo de tratamiento :";
             // 
             // FormConsentimiento
             // 

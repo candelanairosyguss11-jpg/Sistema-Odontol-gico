@@ -30,6 +30,7 @@
         {
             buttonVolver = new Button();
             panel1 = new Panel();
+            label1 = new Label();
             buttonAbrir = new Button();
             dgvEstudios = new DataGridView();
             textComentario = new TextBox();
@@ -37,7 +38,6 @@
             buttonAgregar = new Button();
             comboTipo = new ComboBox();
             buttonAdjuntar = new Button();
-            label1 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvEstudios).BeginInit();
             SuspendLayout();
@@ -66,6 +66,15 @@
             panel1.Size = new Size(746, 342);
             panel1.TabIndex = 7;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(3, 3);
+            label1.Name = "label1";
+            label1.Size = new Size(119, 20);
+            label1.TabIndex = 16;
+            label1.Text = "Tipo de archivo :";
+            // 
             // buttonAbrir
             // 
             buttonAbrir.Location = new Point(589, 310);
@@ -78,11 +87,14 @@
             // 
             // dgvEstudios
             // 
+            dgvEstudios.AllowUserToAddRows = false;
             dgvEstudios.BackgroundColor = SystemColors.Control;
             dgvEstudios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEstudios.Location = new Point(167, 116);
             dgvEstudios.Name = "dgvEstudios";
+            dgvEstudios.ReadOnly = true;
             dgvEstudios.RowHeadersWidth = 51;
+            dgvEstudios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvEstudios.Size = new Size(542, 188);
             dgvEstudios.TabIndex = 13;
             // 
@@ -128,15 +140,6 @@
             buttonAdjuntar.Text = "Adjuntar archivo";
             buttonAdjuntar.UseVisualStyleBackColor = true;
             buttonAdjuntar.Click += buttonAdjuntar_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(3, 3);
-            label1.Name = "label1";
-            label1.Size = new Size(119, 20);
-            label1.TabIndex = 16;
-            label1.Text = "Tipo de archivo :";
             // 
             // FormEstudios
             // 

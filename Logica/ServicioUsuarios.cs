@@ -8,12 +8,14 @@ namespace Sistema_Odontológico
     {
         private readonly IRepositorio<Odontologo> _repoOdontologos; //para que el servicio no sepa que hay un JSON detrás (inyección de dependencias)
         private readonly IRepositorio<Secretario> _repoSecretarios;
+        private readonly IRepositorio<Paciente> _repoPacientes;
 
         public ServicioUsuarios(IRepositorio<Odontologo> repoOdontologos,
-                                IRepositorio<Secretario> repoSecretarios)
+                                IRepositorio<Secretario> repoSecretarios,IRepositorio<Paciente> repoPacientes)
         {
             _repoOdontologos = repoOdontologos;
             _repoSecretarios = repoSecretarios;
+            _repoPacientes = repoPacientes;
         }
 
         public void Registrar(Odontologo odontologo)
@@ -136,6 +138,20 @@ namespace Sistema_Odontológico
             }
             secretario.Activo = activo;
             _repoSecretarios.Actualizar(secretario);
+        }
+
+        //
+        public bool DniUsadoPorUsuario(string dni)
+        {
+            string normalizado = Validador.NormalizarDni(dni);
+            return _repoOdontologos.ObtenerTodos().Any(o => o.DNI == normalizado)
+                || _repoSecretarios.ObtenerTodos().Any(s => s.DNI == normalizado);
+        }
+
+        public bool DniUsadoPorPaciente(string dni)
+        {
+            string normalizado = Validador.NormalizarDni(dni);
+            return _repoPacientes.ObtenerTodos().Any(p => p.DNI == normalizado);
         }
     }
 }
