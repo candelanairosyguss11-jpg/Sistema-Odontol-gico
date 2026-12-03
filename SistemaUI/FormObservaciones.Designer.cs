@@ -32,8 +32,8 @@
             panelCentral = new Panel();
             dgvNuevasObservaciones = new DataGridView();
             label2 = new Label();
-            panelSuperior = new Panel();
             textNuevaObservacion = new TextBox();
+            panelSuperior = new Panel();
             panelCentral.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvNuevasObservaciones).BeginInit();
             panelSuperior.SuspendLayout();
@@ -42,7 +42,7 @@
             // buttonAgregar
             // 
             buttonAgregar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            buttonAgregar.Location = new Point(1138, 97);
+            buttonAgregar.Location = new Point(969, 97);
             buttonAgregar.Name = "buttonAgregar";
             buttonAgregar.Size = new Size(201, 29);
             buttonAgregar.TabIndex = 7;
@@ -53,25 +53,23 @@
             // panelCentral
             // 
             panelCentral.Controls.Add(dgvNuevasObservaciones);
-            panelCentral.Controls.Add(label2);
-            panelCentral.Controls.Add(textNuevaObservacion);
             panelCentral.Controls.Add(panelSuperior);
-            panelCentral.Dock = DockStyle.Fill;
-            panelCentral.Location = new Point(0, 0);
+            panelCentral.Location = new Point(81, 72);
             panelCentral.Name = "panelCentral";
-            panelCentral.Size = new Size(1351, 548);
+            panelCentral.Size = new Size(1020, 450);
             panelCentral.TabIndex = 8;
             // 
             // dgvNuevasObservaciones
             // 
             dgvNuevasObservaciones.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvNuevasObservaciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvNuevasObservaciones.BackgroundColor = SystemColors.Control;
             dgvNuevasObservaciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvNuevasObservaciones.Location = new Point(0, 137);
+            dgvNuevasObservaciones.Location = new Point(0, 132);
             dgvNuevasObservaciones.Name = "dgvNuevasObservaciones";
             dgvNuevasObservaciones.RowHeadersVisible = false;
             dgvNuevasObservaciones.RowHeadersWidth = 51;
-            dgvNuevasObservaciones.Size = new Size(1351, 411);
+            dgvNuevasObservaciones.Size = new Size(1020, 315);
             dgvNuevasObservaciones.TabIndex = 3;
             dgvNuevasObservaciones.CellContentClick += dgvNuevasObservaciones_CellContentClick;
             // 
@@ -79,42 +77,46 @@
             // 
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label2.AutoSize = true;
-            label2.Location = new Point(3, 15);
+            label2.Location = new Point(168, 15);
             label2.Name = "label2";
-            label2.Size = new Size(168, 20);
+            label2.Size = new Size(152, 20);
             label2.TabIndex = 4;
-            label2.Text = "Escribir la observación : ";
+            label2.Text = "Escribir observación : ";
+            label2.Click += label2_Click;
+            // 
+            // textNuevaObservacion
+            // 
+            textNuevaObservacion.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            textNuevaObservacion.Location = new Point(326, 12);
+            textNuevaObservacion.Multiline = true;
+            textNuevaObservacion.Name = "textNuevaObservacion";
+            textNuevaObservacion.Size = new Size(840, 79);
+            textNuevaObservacion.TabIndex = 2;
             // 
             // panelSuperior
             // 
             panelSuperior.Anchor = AnchorStyles.Top;
             panelSuperior.Controls.Add(buttonAgregar);
-            panelSuperior.Location = new Point(0, 0);
+            panelSuperior.Controls.Add(textNuevaObservacion);
+            panelSuperior.Controls.Add(label2);
+            panelSuperior.Location = new Point(-165, 0);
             panelSuperior.Name = "panelSuperior";
-            panelSuperior.Size = new Size(1351, 137);
+            panelSuperior.Size = new Size(1224, 137);
             panelSuperior.TabIndex = 5;
-            // 
-            // textNuevaObservacion
-            // 
-            textNuevaObservacion.Location = new Point(177, 12);
-            textNuevaObservacion.Multiline = true;
-            textNuevaObservacion.Name = "textNuevaObservacion";
-            textNuevaObservacion.Size = new Size(1095, 79);
-            textNuevaObservacion.TabIndex = 2;
             // 
             // FormObservaciones
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1351, 548);
+            ClientSize = new Size(1561, 664);
             Controls.Add(panelCentral);
             Name = "FormObservaciones";
             Text = "FormObservaciones";
             Load += FormObservaciones_Load;
             panelCentral.ResumeLayout(false);
-            panelCentral.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvNuevasObservaciones).EndInit();
             panelSuperior.ResumeLayout(false);
+            panelSuperior.PerformLayout();
             ResumeLayout(false);
         }
 

@@ -135,6 +135,7 @@
             // 
             textComentario.Location = new Point(414, 12);
             textComentario.Name = "textComentario";
+            textComentario.PlaceholderText = "Agregar comentario";
             textComentario.Size = new Size(220, 27);
             textComentario.TabIndex = 14;
             // 

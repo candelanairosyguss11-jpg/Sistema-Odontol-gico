@@ -108,9 +108,9 @@
             panelAltaRapida.Controls.Add(label1);
             panelAltaRapida.Controls.Add(textNombre);
             panelAltaRapida.Controls.Add(labelPaciente);
-            panelAltaRapida.Location = new Point(12, 54);
+            panelAltaRapida.Location = new Point(12, 29);
             panelAltaRapida.Name = "panelAltaRapida";
-            panelAltaRapida.Size = new Size(809, 783);
+            panelAltaRapida.Size = new Size(809, 808);
             panelAltaRapida.TabIndex = 9;
             panelAltaRapida.Paint += panelAltaRapida_Paint;
             // 
