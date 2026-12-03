@@ -54,8 +54,8 @@ namespace SistemaUI
             try
             {
                 Servicios.Historias.AgregarEstudioArchivo(historia.Id, Sesion.OdontologoActual,
-                    dialogo.FileName, (TipoEstudio)comboTipo.SelectedItem, textComentario.Text.Trim());
-                textComentario.Clear();
+                    dialogo.FileName, (TipoEstudio)comboTipo.SelectedItem, textAdjuntar.Text.Trim());
+                textAdjuntar.Clear();
                 CargarEstudios();
             }
             catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException || ex is IOException)
@@ -69,9 +69,9 @@ namespace SistemaUI
             try
             {
                 Servicios.Historias.AgregarEstudioEnlace(historia.Id, Sesion.OdontologoActual,
-                    textEnlace.Text.Trim(), textComentario.Text.Trim());
+                    textEnlace.Text.Trim(), textAdjuntar.Text.Trim());
                 textEnlace.Clear();
-                textComentario.Clear();
+                textAdjuntar.Clear();
                 CargarEstudios();
             }
             catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException)
@@ -102,6 +102,11 @@ namespace SistemaUI
         }
 
         private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboTipo_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
