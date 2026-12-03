@@ -56,7 +56,7 @@ namespace SistemaUI
             {
                 Servicios.Historias.AgregarEstudioArchivo(historia.Id, Sesion.OdontologoActual,
                     dialogo.FileName, (TipoEstudio)comboTipo.SelectedItem, textAdjuntar.Text.Trim());
-                //textAdjuntar.Clear();
+                textAdjuntar.Clear();
                 //Servicios.Historias.AgregarEstudioArchivo(historia.Id, Sesion.OdontologoActual,
                 //    dialogo.FileName, (TipoEstudio)comboTipo.SelectedItem, string.Empty);
                 CargarEstudios();
@@ -75,6 +75,7 @@ namespace SistemaUI
                 Servicios.Historias.AgregarEstudioEnlace(historia.Id, Sesion.OdontologoActual,
                     textEnlace.Text.Trim(), textAdjuntar.Text.Trim());
                 textEnlace.Clear();
+                textAdjuntar.Clear();
                 CargarEstudios();
             }
             catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException)
