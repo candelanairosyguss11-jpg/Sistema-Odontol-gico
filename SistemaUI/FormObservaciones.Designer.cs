@@ -32,8 +32,8 @@
             panelCentral = new Panel();
             dgvNuevasObservaciones = new DataGridView();
             label2 = new Label();
-            textNuevaObservacion = new TextBox();
             panelSuperior = new Panel();
+            textNuevaObservacion = new TextBox();
             panelCentral.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvNuevasObservaciones).BeginInit();
             panelSuperior.SuspendLayout();
@@ -41,7 +41,7 @@
             // 
             // buttonAgregar
             // 
-            buttonAgregar.Anchor = AnchorStyles.Right;
+            buttonAgregar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             buttonAgregar.Location = new Point(1138, 97);
             buttonAgregar.Name = "buttonAgregar";
             buttonAgregar.Size = new Size(201, 29);
@@ -85,15 +85,6 @@
             label2.TabIndex = 4;
             label2.Text = "Escribir la observación : ";
             // 
-            // textNuevaObservacion
-            // 
-            textNuevaObservacion.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            textNuevaObservacion.Location = new Point(177, 12);
-            textNuevaObservacion.Multiline = true;
-            textNuevaObservacion.Name = "textNuevaObservacion";
-            textNuevaObservacion.Size = new Size(1095, 79);
-            textNuevaObservacion.TabIndex = 2;
-            // 
             // panelSuperior
             // 
             panelSuperior.Anchor = AnchorStyles.Top;
@@ -102,6 +93,14 @@
             panelSuperior.Name = "panelSuperior";
             panelSuperior.Size = new Size(1351, 137);
             panelSuperior.TabIndex = 5;
+            // 
+            // textNuevaObservacion
+            // 
+            textNuevaObservacion.Location = new Point(177, 12);
+            textNuevaObservacion.Multiline = true;
+            textNuevaObservacion.Name = "textNuevaObservacion";
+            textNuevaObservacion.Size = new Size(1095, 79);
+            textNuevaObservacion.TabIndex = 2;
             // 
             // FormObservaciones
             // 
@@ -123,9 +122,9 @@
         private Button buttonAgregar;
         private Panel panelCentral;
         private Label label1;
-        private TextBox textNuevaObservacion;
         private DataGridView dgvNuevasObservaciones;
         private Label label2;
         private Panel panelSuperior;
+        private TextBox textNuevaObservacion;
     }
 }

@@ -76,6 +76,7 @@
             // 
             panelInferior.Controls.Add(buttonAbrir);
             panelInferior.Dock = DockStyle.Bottom;
+            panelInferior.FlowDirection = FlowDirection.RightToLeft;
             panelInferior.Location = new Point(0, 378);
             panelInferior.Name = "panelInferior";
             panelInferior.Size = new Size(937, 72);
@@ -84,7 +85,7 @@
             // buttonAbrir
             // 
             buttonAbrir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            buttonAbrir.Location = new Point(3, 3);
+            buttonAbrir.Location = new Point(790, 3);
             buttonAbrir.Name = "buttonAbrir";
             buttonAbrir.Size = new Size(144, 29);
             buttonAbrir.TabIndex = 11;

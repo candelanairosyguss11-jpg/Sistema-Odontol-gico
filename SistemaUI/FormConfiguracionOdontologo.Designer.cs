@@ -25,6 +25,14 @@
             panelMenuConf = new Panel();
             labelObras = new Label();
             panelContenidoConf = new Panel();
+            panelObrasS = new Panel();
+            dgv = new DataGridView();
+            label2 = new Label();
+            label3 = new Label();
+            textNombre = new TextBox();
+            label4 = new Label();
+            buttonAg = new Button();
+            buttonActivarO = new Button();
             panelTratamientos = new Panel();
             lblTituloTratamientos = new Label();
             lblNombreTratamiento = new Label();
@@ -34,14 +42,6 @@
             btnAgregarTratamiento = new Button();
             dgvTratamientos = new DataGridView();
             btnAlternarEstadoTratamiento = new Button();
-            panelObrasS = new Panel();
-            dgv = new DataGridView();
-            label2 = new Label();
-            label3 = new Label();
-            textNombre = new TextBox();
-            label4 = new Label();
-            buttonAg = new Button();
-            buttonActivarO = new Button();
             panelContrasena = new Panel();
             lblTituloContrasena = new Label();
             lblPassActual = new Label();
@@ -75,11 +75,11 @@
             btnEstadoSecretario = new Button();
             panelMenuConf.SuspendLayout();
             panelContenidoConf.SuspendLayout();
+            panelObrasS.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgv).BeginInit();
             panelTratamientos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numDuracionTratamiento).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTratamientos).BeginInit();
-            panelObrasS.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgv).BeginInit();
             panelContrasena.SuspendLayout();
             panelDatos.SuspendLayout();
             panelHorarios.SuspendLayout();
@@ -168,16 +168,95 @@
             // 
             // panelContenidoConf
             // 
-            panelContenidoConf.Controls.Add(panelObrasS);
-            panelContenidoConf.Controls.Add(panelTratamientos);
             panelContenidoConf.Controls.Add(panelContrasena);
-            panelContenidoConf.Controls.Add(panelDatos);
-            panelContenidoConf.Controls.Add(panelHorarios);
             panelContenidoConf.Controls.Add(panelSecretarios);
             panelContenidoConf.Location = new Point(199, 12);
             panelContenidoConf.Name = "panelContenidoConf";
-            panelContenidoConf.Size = new Size(589, 426);
+            panelContenidoConf.Size = new Size(804, 536);
             panelContenidoConf.TabIndex = 1;
+            // 
+            // panelObrasS
+            // 
+            panelObrasS.BackColor = SystemColors.Control;
+            panelObrasS.Controls.Add(dgv);
+            panelObrasS.Controls.Add(label2);
+            panelObrasS.Controls.Add(label3);
+            panelObrasS.Controls.Add(textNombre);
+            panelObrasS.Controls.Add(label4);
+            panelObrasS.Controls.Add(buttonAg);
+            panelObrasS.Controls.Add(buttonActivarO);
+            panelObrasS.Location = new Point(202, 12);
+            panelObrasS.Name = "panelObrasS";
+            panelObrasS.Size = new Size(662, 536);
+            panelObrasS.TabIndex = 0;
+            // 
+            // dgv
+            // 
+            dgv.AllowUserToAddRows = false;
+            dgv.BackgroundColor = SystemColors.ButtonHighlight;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgv.GridColor = SystemColors.ControlLight;
+            dgv.Location = new Point(16, 98);
+            dgv.Name = "dgv";
+            dgv.ReadOnly = true;
+            dgv.RowHeadersWidth = 51;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.Size = new Size(557, 277);
+            dgv.TabIndex = 15;
+            dgv.CellContentClick += dgv_CellContentClick;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            label2.Location = new Point(15, 13);
+            label2.Name = "label2";
+            label2.Size = new Size(163, 30);
+            label2.TabIndex = 9;
+            label2.Text = "Obras Sociales";
+            label2.Click += label2_Click_1;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(15, 55);
+            label3.Name = "label3";
+            label3.Size = new Size(67, 20);
+            label3.TabIndex = 10;
+            label3.Text = "Nombre:";
+            // 
+            // textNombre
+            // 
+            textNombre.Location = new Point(82, 52);
+            textNombre.Name = "textNombre";
+            textNombre.Size = new Size(195, 27);
+            textNombre.TabIndex = 11;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(290, 55);
+            label4.Name = "label4";
+            label4.Size = new Size(0, 20);
+            label4.TabIndex = 12;
+            // 
+            // buttonAg
+            // 
+            buttonAg.Location = new Point(485, 50);
+            buttonAg.Name = "buttonAg";
+            buttonAg.Size = new Size(88, 29);
+            buttonAg.TabIndex = 13;
+            buttonAg.Text = "Agregar";
+            buttonAg.Click += buttonAg_Click;
+            // 
+            // buttonActivarO
+            // 
+            buttonActivarO.Location = new Point(15, 381);
+            buttonActivarO.Name = "buttonActivarO";
+            buttonActivarO.Size = new Size(240, 32);
+            buttonActivarO.TabIndex = 14;
+            buttonActivarO.Text = "Activar / Desactivar seleccionado";
+            buttonActivarO.Click += buttonActivarO_Click;
             // 
             // panelTratamientos
             // 
@@ -189,10 +268,9 @@
             panelTratamientos.Controls.Add(btnAgregarTratamiento);
             panelTratamientos.Controls.Add(dgvTratamientos);
             panelTratamientos.Controls.Add(btnAlternarEstadoTratamiento);
-            panelTratamientos.Dock = DockStyle.Fill;
-            panelTratamientos.Location = new Point(0, 0);
+            panelTratamientos.Location = new Point(0, -3);
             panelTratamientos.Name = "panelTratamientos";
-            panelTratamientos.Size = new Size(589, 426);
+            panelTratamientos.Size = new Size(688, 536);
             panelTratamientos.TabIndex = 0;
             // 
             // lblTituloTratamientos
@@ -275,92 +353,9 @@
             btnAlternarEstadoTratamiento.Text = "Activar / Desactivar seleccionado";
             btnAlternarEstadoTratamiento.Click += btnAlternarEstadoTratamiento_Click;
             // 
-            // panelObrasS
-            // 
-            panelObrasS.BackColor = SystemColors.Control;
-            panelObrasS.Controls.Add(dgv);
-            panelObrasS.Controls.Add(label2);
-            panelObrasS.Controls.Add(label3);
-            panelObrasS.Controls.Add(textNombre);
-            panelObrasS.Controls.Add(label4);
-            panelObrasS.Controls.Add(buttonAg);
-            panelObrasS.Controls.Add(buttonActivarO);
-            panelObrasS.Dock = DockStyle.Fill;
-            panelObrasS.Location = new Point(0, 0);
-            panelObrasS.Name = "panelObrasS";
-            panelObrasS.Size = new Size(589, 426);
-            panelObrasS.TabIndex = 0;
-            // 
-            // dgv
-            // 
-            dgv.BackgroundColor = SystemColors.ButtonHighlight;
-            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgv.GridColor = SystemColors.ControlLight;
-            dgv.Location = new Point(16, 98);
-            dgv.Name = "dgv";
-            dgv.RowHeadersWidth = 51;
-            dgv.Size = new Size(557, 277);
-            dgv.TabIndex = 15;
-            dgv.CellContentClick += dgv_CellContentClick;
-            dgv.ReadOnly = true;
-            dgv.AllowUserToAddRows = false;
-            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            label2.Location = new Point(15, 13);
-            label2.Name = "label2";
-            label2.Size = new Size(163, 30);
-            label2.TabIndex = 9;
-            label2.Text = "Obras Sociales";
-            label2.Click += label2_Click_1;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(15, 55);
-            label3.Name = "label3";
-            label3.Size = new Size(67, 20);
-            label3.TabIndex = 10;
-            label3.Text = "Nombre:";
-            // 
-            // textNombre
-            // 
-            textNombre.Location = new Point(82, 52);
-            textNombre.Name = "textNombre";
-            textNombre.Size = new Size(195, 27);
-            textNombre.TabIndex = 11;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(290, 55);
-            label4.Name = "label4";
-            label4.Size = new Size(0, 20);
-            label4.TabIndex = 12;
-            // 
-            // buttonAg
-            // 
-            buttonAg.Location = new Point(485, 50);
-            buttonAg.Name = "buttonAg";
-            buttonAg.Size = new Size(88, 29);
-            buttonAg.TabIndex = 13;
-            buttonAg.Text = "Agregar";
-            buttonAg.Click += buttonAg_Click;
-            // 
-            // buttonActivarO
-            // 
-            buttonActivarO.Location = new Point(15, 381);
-            buttonActivarO.Name = "buttonActivarO";
-            buttonActivarO.Size = new Size(240, 32);
-            buttonActivarO.TabIndex = 14;
-            buttonActivarO.Text = "Activar / Desactivar seleccionado";
-            buttonActivarO.Click += buttonActivarO_Click;
-            // 
             // panelContrasena
             // 
+            panelContrasena.Controls.Add(panelTratamientos);
             panelContrasena.Controls.Add(lblTituloContrasena);
             panelContrasena.Controls.Add(lblPassActual);
             panelContrasena.Controls.Add(txtPassActual);
@@ -369,10 +364,9 @@
             panelContrasena.Controls.Add(lblPassConfirmar);
             panelContrasena.Controls.Add(txtPassConfirmar);
             panelContrasena.Controls.Add(btnGuardarContrasena);
-            panelContrasena.Dock = DockStyle.Fill;
-            panelContrasena.Location = new Point(0, 0);
+            panelContrasena.Location = new Point(3, 3);
             panelContrasena.Name = "panelContrasena";
-            panelContrasena.Size = new Size(589, 426);
+            panelContrasena.Size = new Size(717, 533);
             panelContrasena.TabIndex = 1;
             // 
             // lblTituloContrasena
@@ -454,10 +448,9 @@
             panelDatos.Controls.Add(lblTelefono);
             panelDatos.Controls.Add(txtTelefono);
             panelDatos.Controls.Add(btnGuardarDatos);
-            panelDatos.Dock = DockStyle.Fill;
-            panelDatos.Location = new Point(0, 0);
+            panelDatos.Location = new Point(-3, 3);
             panelDatos.Name = "panelDatos";
-            panelDatos.Size = new Size(589, 426);
+            panelDatos.Size = new Size(748, 533);
             panelDatos.TabIndex = 2;
             // 
             // lblTituloDatos
@@ -523,12 +516,12 @@
             // 
             // panelHorarios
             // 
+            panelHorarios.Controls.Add(panelDatos);
             panelHorarios.Controls.Add(lblTituloHorarios);
             panelHorarios.Controls.Add(lblDetalleHorarios);
-            panelHorarios.Dock = DockStyle.Fill;
-            panelHorarios.Location = new Point(0, 0);
+            panelHorarios.Location = new Point(0, -3);
             panelHorarios.Name = "panelHorarios";
-            panelHorarios.Size = new Size(589, 426);
+            panelHorarios.Size = new Size(769, 533);
             panelHorarios.TabIndex = 3;
             // 
             // lblTituloHorarios
@@ -553,6 +546,7 @@
             // 
             // panelSecretarios
             // 
+            panelSecretarios.Controls.Add(panelHorarios);
             panelSecretarios.Controls.Add(lblTituloSecretarios);
             panelSecretarios.Controls.Add(txtSecNombre);
             panelSecretarios.Controls.Add(txtSecApellido);
@@ -563,10 +557,9 @@
             panelSecretarios.Controls.Add(btnRegistrarSecretario);
             panelSecretarios.Controls.Add(dgvSecretarios);
             panelSecretarios.Controls.Add(btnEstadoSecretario);
-            panelSecretarios.Dock = DockStyle.Fill;
-            panelSecretarios.Location = new Point(0, 0);
+            panelSecretarios.Location = new Point(3, 3);
             panelSecretarios.Name = "panelSecretarios";
-            panelSecretarios.Size = new Size(589, 426);
+            panelSecretarios.Size = new Size(787, 533);
             panelSecretarios.TabIndex = 4;
             // 
             // lblTituloSecretarios
@@ -666,22 +659,23 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1015, 630);
             Controls.Add(panelMenuConf);
             Controls.Add(panelContenidoConf);
+            Controls.Add(panelObrasS);
             Name = "FormConfiguracionOdontologo";
             Text = "Configuración - Odontólogo";
             Load += FormConfiguracionOdontologo_Load;
             panelMenuConf.ResumeLayout(false);
             panelMenuConf.PerformLayout();
             panelContenidoConf.ResumeLayout(false);
+            panelObrasS.ResumeLayout(false);
+            panelObrasS.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
             panelTratamientos.ResumeLayout(false);
             panelTratamientos.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numDuracionTratamiento).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTratamientos).EndInit();
-            panelObrasS.ResumeLayout(false);
-            panelObrasS.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
             panelContrasena.ResumeLayout(false);
             panelContrasena.PerformLayout();
             panelDatos.ResumeLayout(false);
