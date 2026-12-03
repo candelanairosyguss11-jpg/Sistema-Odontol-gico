@@ -264,5 +264,10 @@ namespace SistemaUI
         }
 
         private void FormInicio_Load(object sender, EventArgs e) { }
+
+        private void lblBienvenida_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

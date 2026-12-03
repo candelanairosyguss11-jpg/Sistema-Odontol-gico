@@ -282,7 +282,12 @@ namespace SistemaUI
 
         private void dgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            
+
+        }
+
+        private void panelSecretarios_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

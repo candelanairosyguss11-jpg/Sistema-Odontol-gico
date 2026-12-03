@@ -157,6 +157,7 @@ namespace SistemaUI
             lblBienvenida.Size = new Size(262, 37);
             lblBienvenida.TabIndex = 0;
             lblBienvenida.Text = "Panel de Secretaría";
+            lblBienvenida.Click += lblBienvenida_Click;
             // 
             // FormInicio
             // 
