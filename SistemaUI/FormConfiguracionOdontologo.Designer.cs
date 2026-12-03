@@ -25,26 +25,14 @@
             panelMenuConf = new Panel();
             labelObras = new Label();
             panelContenidoConf = new Panel();
-            panelContrasena = new Panel();
-            panelTratamientos = new Panel();
-            lblTituloTratamientos = new Label();
-            lblNombreTratamiento = new Label();
-            txtNombreTratamiento = new TextBox();
-            lblDuracionTratamiento = new Label();
-            numDuracionTratamiento = new NumericUpDown();
-            btnAgregarTratamiento = new Button();
-            dgvTratamientos = new DataGridView();
-            btnAlternarEstadoTratamiento = new Button();
-            lblTituloContrasena = new Label();
-            lblPassActual = new Label();
-            txtPassActual = new TextBox();
-            lblPassNueva = new Label();
-            txtPassNueva = new TextBox();
-            lblPassConfirmar = new Label();
-            txtPassConfirmar = new TextBox();
-            btnGuardarContrasena = new Button();
-            panelSecretarios = new Panel();
-            panelHorarios = new Panel();
+            panelObrasS = new Panel();
+            dgv = new DataGridView();
+            label2 = new Label();
+            label3 = new Label();
+            textNombre = new TextBox();
+            label4 = new Label();
+            buttonAg = new Button();
+            buttonActivarO = new Button();
             panelDatos = new Panel();
             lblTituloDatos = new Label();
             lblInfoUsuario = new Label();
@@ -53,8 +41,10 @@
             lblTelefono = new Label();
             txtTelefono = new TextBox();
             btnGuardarDatos = new Button();
+            panelHorarios = new Panel();
             lblTituloHorarios = new Label();
             lblDetalleHorarios = new Label();
+            panelSecretarios = new Panel();
             lblTituloSecretarios = new Label();
             txtSecNombre = new TextBox();
             txtSecApellido = new TextBox();
@@ -65,26 +55,36 @@
             btnRegistrarSecretario = new Button();
             dgvSecretarios = new DataGridView();
             btnEstadoSecretario = new Button();
-            panelObrasS = new Panel();
-            dgv = new DataGridView();
-            label2 = new Label();
-            label3 = new Label();
-            textNombre = new TextBox();
-            label4 = new Label();
-            buttonAg = new Button();
-            buttonActivarO = new Button();
+            panelTratamientos = new Panel();
+            lblTituloTratamientos = new Label();
+            lblNombreTratamiento = new Label();
+            txtNombreTratamiento = new TextBox();
+            lblDuracionTratamiento = new Label();
+            numDuracionTratamiento = new NumericUpDown();
+            btnAgregarTratamiento = new Button();
+            dgvTratamientos = new DataGridView();
+            btnAlternarEstadoTratamiento = new Button();
+            panelContrasena = new Panel();
+            lblTituloContrasena = new Label();
+            lblPassActual = new Label();
+            txtPassActual = new TextBox();
+            lblPassNueva = new Label();
+            txtPassNueva = new TextBox();
+            lblPassConfirmar = new Label();
+            txtPassConfirmar = new TextBox();
+            btnGuardarContrasena = new Button();
             panelMenuConf.SuspendLayout();
             panelContenidoConf.SuspendLayout();
-            panelContrasena.SuspendLayout();
+            panelObrasS.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgv).BeginInit();
+            panelDatos.SuspendLayout();
+            panelHorarios.SuspendLayout();
+            panelSecretarios.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvSecretarios).BeginInit();
             panelTratamientos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numDuracionTratamiento).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTratamientos).BeginInit();
-            panelSecretarios.SuspendLayout();
-            panelHorarios.SuspendLayout();
-            panelDatos.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvSecretarios).BeginInit();
-            panelObrasS.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgv).BeginInit();
+            panelContrasena.SuspendLayout();
             SuspendLayout();
             // 
             // labelTratamientos
@@ -179,21 +179,308 @@
             panelContenidoConf.Size = new Size(804, 536);
             panelContenidoConf.TabIndex = 1;
             // 
-            // panelContrasena
+            // panelObrasS
             // 
-            panelContrasena.Controls.Add(lblTituloContrasena);
-            panelContrasena.Controls.Add(lblPassActual);
-            panelContrasena.Controls.Add(txtPassActual);
-            panelContrasena.Controls.Add(lblPassNueva);
-            panelContrasena.Controls.Add(txtPassNueva);
-            panelContrasena.Controls.Add(lblPassConfirmar);
-            panelContrasena.Controls.Add(txtPassConfirmar);
-            panelContrasena.Controls.Add(btnGuardarContrasena);
-            panelContrasena.Dock = DockStyle.Fill;
-            panelContrasena.Location = new Point(0, 0);
-            panelContrasena.Name = "panelContrasena";
-            panelContrasena.Size = new Size(804, 536);
-            panelContrasena.TabIndex = 1;
+            panelObrasS.BackColor = SystemColors.Control;
+            panelObrasS.Controls.Add(dgv);
+            panelObrasS.Controls.Add(label2);
+            panelObrasS.Controls.Add(label3);
+            panelObrasS.Controls.Add(textNombre);
+            panelObrasS.Controls.Add(label4);
+            panelObrasS.Controls.Add(buttonAg);
+            panelObrasS.Controls.Add(buttonActivarO);
+            panelObrasS.Dock = DockStyle.Fill;
+            panelObrasS.Location = new Point(0, 0);
+            panelObrasS.Name = "panelObrasS";
+            panelObrasS.Size = new Size(804, 536);
+            panelObrasS.TabIndex = 0;
+            // 
+            // dgv
+            // 
+            dgv.AllowUserToAddRows = false;
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgv.BackgroundColor = SystemColors.ButtonHighlight;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgv.GridColor = SystemColors.ControlLight;
+            dgv.Location = new Point(16, 98);
+            dgv.Name = "dgv";
+            dgv.ReadOnly = true;
+            dgv.RowHeadersWidth = 51;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.Size = new Size(557, 277);
+            dgv.TabIndex = 15;
+            dgv.CellContentClick += dgv_CellContentClick;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            label2.Location = new Point(15, 13);
+            label2.Name = "label2";
+            label2.Size = new Size(163, 30);
+            label2.TabIndex = 9;
+            label2.Text = "Obras Sociales";
+            label2.Click += label2_Click_1;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(15, 55);
+            label3.Name = "label3";
+            label3.Size = new Size(67, 20);
+            label3.TabIndex = 10;
+            label3.Text = "Nombre:";
+            // 
+            // textNombre
+            // 
+            textNombre.Location = new Point(82, 52);
+            textNombre.Name = "textNombre";
+            textNombre.Size = new Size(195, 27);
+            textNombre.TabIndex = 11;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(290, 55);
+            label4.Name = "label4";
+            label4.Size = new Size(0, 20);
+            label4.TabIndex = 12;
+            // 
+            // buttonAg
+            // 
+            buttonAg.Location = new Point(485, 50);
+            buttonAg.Name = "buttonAg";
+            buttonAg.Size = new Size(88, 29);
+            buttonAg.TabIndex = 13;
+            buttonAg.Text = "Agregar";
+            buttonAg.Click += buttonAg_Click;
+            // 
+            // buttonActivarO
+            // 
+            buttonActivarO.Location = new Point(15, 381);
+            buttonActivarO.Name = "buttonActivarO";
+            buttonActivarO.Size = new Size(240, 32);
+            buttonActivarO.TabIndex = 14;
+            buttonActivarO.Text = "Activar / Desactivar seleccionado";
+            buttonActivarO.Click += buttonActivarO_Click;
+            // 
+            // panelDatos
+            // 
+            panelDatos.Controls.Add(lblTituloDatos);
+            panelDatos.Controls.Add(lblInfoUsuario);
+            panelDatos.Controls.Add(lblCorreo);
+            panelDatos.Controls.Add(txtCorreo);
+            panelDatos.Controls.Add(lblTelefono);
+            panelDatos.Controls.Add(txtTelefono);
+            panelDatos.Controls.Add(btnGuardarDatos);
+            panelDatos.Dock = DockStyle.Fill;
+            panelDatos.Location = new Point(0, 0);
+            panelDatos.Name = "panelDatos";
+            panelDatos.Size = new Size(804, 536);
+            panelDatos.TabIndex = 2;
+            // 
+            // lblTituloDatos
+            // 
+            lblTituloDatos.AutoSize = true;
+            lblTituloDatos.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblTituloDatos.Location = new Point(15, 10);
+            lblTituloDatos.Name = "lblTituloDatos";
+            lblTituloDatos.Size = new Size(232, 30);
+            lblTituloDatos.TabIndex = 0;
+            lblTituloDatos.Text = "Mis Datos Personales";
+            // 
+            // lblInfoUsuario
+            // 
+            lblInfoUsuario.AutoSize = true;
+            lblInfoUsuario.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblInfoUsuario.Location = new Point(15, 52);
+            lblInfoUsuario.Name = "lblInfoUsuario";
+            lblInfoUsuario.Size = new Size(188, 23);
+            lblInfoUsuario.TabIndex = 1;
+            lblInfoUsuario.Text = "Odontólogo: - | DNI: -";
+            // 
+            // lblCorreo
+            // 
+            lblCorreo.AutoSize = true;
+            lblCorreo.Location = new Point(15, 97);
+            lblCorreo.Name = "lblCorreo";
+            lblCorreo.Size = new Size(57, 20);
+            lblCorreo.TabIndex = 2;
+            lblCorreo.Text = "Correo:";
+            // 
+            // txtCorreo
+            // 
+            txtCorreo.Location = new Point(110, 94);
+            txtCorreo.Name = "txtCorreo";
+            txtCorreo.Size = new Size(260, 27);
+            txtCorreo.TabIndex = 3;
+            // 
+            // lblTelefono
+            // 
+            lblTelefono.AutoSize = true;
+            lblTelefono.Location = new Point(15, 142);
+            lblTelefono.Name = "lblTelefono";
+            lblTelefono.Size = new Size(70, 20);
+            lblTelefono.TabIndex = 4;
+            lblTelefono.Text = "Teléfono:";
+            // 
+            // txtTelefono
+            // 
+            txtTelefono.Location = new Point(110, 139);
+            txtTelefono.Name = "txtTelefono";
+            txtTelefono.Size = new Size(260, 27);
+            txtTelefono.TabIndex = 5;
+            // 
+            // btnGuardarDatos
+            // 
+            btnGuardarDatos.Location = new Point(110, 188);
+            btnGuardarDatos.Name = "btnGuardarDatos";
+            btnGuardarDatos.Size = new Size(165, 34);
+            btnGuardarDatos.TabIndex = 6;
+            btnGuardarDatos.Text = "Guardar cambios";
+            btnGuardarDatos.Click += btnGuardarDatos_Click;
+            // 
+            // panelHorarios
+            // 
+            panelHorarios.Controls.Add(lblTituloHorarios);
+            panelHorarios.Controls.Add(lblDetalleHorarios);
+            panelHorarios.Dock = DockStyle.Fill;
+            panelHorarios.Location = new Point(0, 0);
+            panelHorarios.Name = "panelHorarios";
+            panelHorarios.Size = new Size(804, 536);
+            panelHorarios.TabIndex = 3;
+            // 
+            // lblTituloHorarios
+            // 
+            lblTituloHorarios.AutoSize = true;
+            lblTituloHorarios.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblTituloHorarios.Location = new Point(15, 10);
+            lblTituloHorarios.Name = "lblTituloHorarios";
+            lblTituloHorarios.Size = new Size(395, 30);
+            lblTituloHorarios.TabIndex = 0;
+            lblTituloHorarios.Text = "Horarios de Atención del Consultorio";
+            // 
+            // lblDetalleHorarios
+            // 
+            lblDetalleHorarios.AutoSize = true;
+            lblDetalleHorarios.Font = new Font("Segoe UI", 10.5F);
+            lblDetalleHorarios.Location = new Point(15, 58);
+            lblDetalleHorarios.Name = "lblDetalleHorarios";
+            lblDetalleHorarios.Size = new Size(339, 125);
+            lblDetalleHorarios.TabIndex = 1;
+            lblDetalleHorarios.Text = "Franja horaria habilitada para turnos:\r\n\r\n• Apertura: 08:00 hs\r\n• Cierre: 21:00 hs\r\n• Duración mínima por turno: 15 minutos";
+            // 
+            // panelSecretarios
+            // 
+            panelSecretarios.Controls.Add(lblTituloSecretarios);
+            panelSecretarios.Controls.Add(txtSecNombre);
+            panelSecretarios.Controls.Add(txtSecApellido);
+            panelSecretarios.Controls.Add(txtSecDni);
+            panelSecretarios.Controls.Add(txtSecCorreo);
+            panelSecretarios.Controls.Add(txtSecTel);
+            panelSecretarios.Controls.Add(txtSecPass);
+            panelSecretarios.Controls.Add(btnRegistrarSecretario);
+            panelSecretarios.Controls.Add(dgvSecretarios);
+            panelSecretarios.Controls.Add(btnEstadoSecretario);
+            panelSecretarios.Dock = DockStyle.Fill;
+            panelSecretarios.Location = new Point(0, 0);
+            panelSecretarios.Name = "panelSecretarios";
+            panelSecretarios.Size = new Size(804, 536);
+            panelSecretarios.TabIndex = 4;
+            panelSecretarios.Paint += panelSecretarios_Paint;
+            // 
+            // lblTituloSecretarios
+            // 
+            lblTituloSecretarios.AutoSize = true;
+            lblTituloSecretarios.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblTituloSecretarios.Location = new Point(15, 10);
+            lblTituloSecretarios.Name = "lblTituloSecretarios";
+            lblTituloSecretarios.Size = new Size(245, 30);
+            lblTituloSecretarios.TabIndex = 0;
+            lblTituloSecretarios.Text = "Gestión de Secretarios";
+            // 
+            // txtSecNombre
+            // 
+            txtSecNombre.Location = new Point(15, 45);
+            txtSecNombre.Name = "txtSecNombre";
+            txtSecNombre.PlaceholderText = "Nombre";
+            txtSecNombre.Size = new Size(130, 27);
+            txtSecNombre.TabIndex = 1;
+            // 
+            // txtSecApellido
+            // 
+            txtSecApellido.Location = new Point(155, 45);
+            txtSecApellido.Name = "txtSecApellido";
+            txtSecApellido.PlaceholderText = "Apellido";
+            txtSecApellido.Size = new Size(130, 27);
+            txtSecApellido.TabIndex = 2;
+            // 
+            // txtSecDni
+            // 
+            txtSecDni.Location = new Point(295, 45);
+            txtSecDni.Name = "txtSecDni";
+            txtSecDni.PlaceholderText = "DNI";
+            txtSecDni.Size = new Size(110, 27);
+            txtSecDni.TabIndex = 3;
+            // 
+            // txtSecCorreo
+            // 
+            txtSecCorreo.Location = new Point(15, 80);
+            txtSecCorreo.Name = "txtSecCorreo";
+            txtSecCorreo.PlaceholderText = "Correo";
+            txtSecCorreo.Size = new Size(185, 27);
+            txtSecCorreo.TabIndex = 4;
+            // 
+            // txtSecTel
+            // 
+            txtSecTel.Location = new Point(210, 80);
+            txtSecTel.Name = "txtSecTel";
+            txtSecTel.PlaceholderText = "Teléfono";
+            txtSecTel.Size = new Size(130, 27);
+            txtSecTel.TabIndex = 5;
+            // 
+            // txtSecPass
+            // 
+            txtSecPass.Location = new Point(350, 80);
+            txtSecPass.Name = "txtSecPass";
+            txtSecPass.PlaceholderText = "Contraseña";
+            txtSecPass.Size = new Size(140, 27);
+            txtSecPass.TabIndex = 6;
+            txtSecPass.UseSystemPasswordChar = true;
+            // 
+            // btnRegistrarSecretario
+            // 
+            btnRegistrarSecretario.Location = new Point(496, 41);
+            btnRegistrarSecretario.Name = "btnRegistrarSecretario";
+            btnRegistrarSecretario.Size = new Size(79, 35);
+            btnRegistrarSecretario.TabIndex = 7;
+            btnRegistrarSecretario.Text = "Registrar";
+            btnRegistrarSecretario.Click += btnRegistrarSecretario_Click;
+            // 
+            // dgvSecretarios
+            // 
+            dgvSecretarios.AllowUserToAddRows = false;
+            dgvSecretarios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvSecretarios.BackgroundColor = Color.White;
+            dgvSecretarios.ColumnHeadersHeight = 29;
+            dgvSecretarios.Location = new Point(15, 120);
+            dgvSecretarios.MultiSelect = false;
+            dgvSecretarios.Name = "dgvSecretarios";
+            dgvSecretarios.ReadOnly = true;
+            dgvSecretarios.RowHeadersVisible = false;
+            dgvSecretarios.RowHeadersWidth = 51;
+            dgvSecretarios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvSecretarios.Size = new Size(560, 245);
+            dgvSecretarios.TabIndex = 8;
+            // 
+            // btnEstadoSecretario
+            // 
+            btnEstadoSecretario.Location = new Point(15, 378);
+            btnEstadoSecretario.Name = "btnEstadoSecretario";
+            btnEstadoSecretario.Size = new Size(240, 32);
+            btnEstadoSecretario.TabIndex = 9;
+            btnEstadoSecretario.Text = "Activar / Dar de baja secretario";
+            btnEstadoSecretario.Click += btnEstadoSecretario_Click;
             // 
             // panelTratamientos
             // 
@@ -291,6 +578,22 @@
             btnAlternarEstadoTratamiento.Text = "Activar / Desactivar seleccionado";
             btnAlternarEstadoTratamiento.Click += btnAlternarEstadoTratamiento_Click;
             // 
+            // panelContrasena
+            // 
+            panelContrasena.Controls.Add(lblTituloContrasena);
+            panelContrasena.Controls.Add(lblPassActual);
+            panelContrasena.Controls.Add(txtPassActual);
+            panelContrasena.Controls.Add(lblPassNueva);
+            panelContrasena.Controls.Add(txtPassNueva);
+            panelContrasena.Controls.Add(lblPassConfirmar);
+            panelContrasena.Controls.Add(txtPassConfirmar);
+            panelContrasena.Controls.Add(btnGuardarContrasena);
+            panelContrasena.Dock = DockStyle.Fill;
+            panelContrasena.Location = new Point(0, 0);
+            panelContrasena.Name = "panelContrasena";
+            panelContrasena.Size = new Size(804, 536);
+            panelContrasena.TabIndex = 1;
+            // 
             // lblTituloContrasena
             // 
             lblTituloContrasena.AutoSize = true;
@@ -361,308 +664,6 @@
             btnGuardarContrasena.Text = "Actualizar contraseña";
             btnGuardarContrasena.Click += btnGuardarContrasena_Click;
             // 
-            // panelSecretarios
-            // 
-            panelSecretarios.Controls.Add(lblTituloSecretarios);
-            panelSecretarios.Controls.Add(txtSecNombre);
-            panelSecretarios.Controls.Add(txtSecApellido);
-            panelSecretarios.Controls.Add(txtSecDni);
-            panelSecretarios.Controls.Add(txtSecCorreo);
-            panelSecretarios.Controls.Add(txtSecTel);
-            panelSecretarios.Controls.Add(txtSecPass);
-            panelSecretarios.Controls.Add(btnRegistrarSecretario);
-            panelSecretarios.Controls.Add(dgvSecretarios);
-            panelSecretarios.Controls.Add(btnEstadoSecretario);
-            panelSecretarios.Dock = DockStyle.Fill;
-            panelSecretarios.Location = new Point(0, 0);
-            panelSecretarios.Name = "panelSecretarios";
-            panelSecretarios.Size = new Size(804, 536);
-            panelSecretarios.TabIndex = 4;
-            panelSecretarios.Paint += panelSecretarios_Paint;
-            // 
-            // panelHorarios
-            // 
-            panelHorarios.Controls.Add(lblTituloHorarios);
-            panelHorarios.Controls.Add(lblDetalleHorarios);
-            panelHorarios.Dock = DockStyle.Fill;
-            panelHorarios.Location = new Point(0, 0);
-            panelHorarios.Name = "panelHorarios";
-            panelHorarios.Size = new Size(804, 536);
-            panelHorarios.TabIndex = 3;
-            // 
-            // panelDatos
-            // 
-            panelDatos.Controls.Add(lblTituloDatos);
-            panelDatos.Controls.Add(lblInfoUsuario);
-            panelDatos.Controls.Add(lblCorreo);
-            panelDatos.Controls.Add(txtCorreo);
-            panelDatos.Controls.Add(lblTelefono);
-            panelDatos.Controls.Add(txtTelefono);
-            panelDatos.Controls.Add(btnGuardarDatos);
-            panelDatos.Dock = DockStyle.Fill;
-            panelDatos.Location = new Point(0, 0);
-            panelDatos.Name = "panelDatos";
-            panelDatos.Size = new Size(804, 536);
-            panelDatos.TabIndex = 2;
-            // 
-            // lblTituloDatos
-            // 
-            lblTituloDatos.AutoSize = true;
-            lblTituloDatos.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblTituloDatos.Location = new Point(15, 10);
-            lblTituloDatos.Name = "lblTituloDatos";
-            lblTituloDatos.Size = new Size(232, 30);
-            lblTituloDatos.TabIndex = 0;
-            lblTituloDatos.Text = "Mis Datos Personales";
-            // 
-            // lblInfoUsuario
-            // 
-            lblInfoUsuario.AutoSize = true;
-            lblInfoUsuario.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblInfoUsuario.Location = new Point(15, 52);
-            lblInfoUsuario.Name = "lblInfoUsuario";
-            lblInfoUsuario.Size = new Size(188, 23);
-            lblInfoUsuario.TabIndex = 1;
-            lblInfoUsuario.Text = "Odontólogo: - | DNI: -";
-            // 
-            // lblCorreo
-            // 
-            lblCorreo.AutoSize = true;
-            lblCorreo.Location = new Point(15, 97);
-            lblCorreo.Name = "lblCorreo";
-            lblCorreo.Size = new Size(57, 20);
-            lblCorreo.TabIndex = 2;
-            lblCorreo.Text = "Correo:";
-            // 
-            // txtCorreo
-            // 
-            txtCorreo.Location = new Point(110, 94);
-            txtCorreo.Name = "txtCorreo";
-            txtCorreo.Size = new Size(260, 27);
-            txtCorreo.TabIndex = 3;
-            // 
-            // lblTelefono
-            // 
-            lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(15, 142);
-            lblTelefono.Name = "lblTelefono";
-            lblTelefono.Size = new Size(70, 20);
-            lblTelefono.TabIndex = 4;
-            lblTelefono.Text = "Teléfono:";
-            // 
-            // txtTelefono
-            // 
-            txtTelefono.Location = new Point(110, 139);
-            txtTelefono.Name = "txtTelefono";
-            txtTelefono.Size = new Size(260, 27);
-            txtTelefono.TabIndex = 5;
-            // 
-            // btnGuardarDatos
-            // 
-            btnGuardarDatos.Location = new Point(110, 188);
-            btnGuardarDatos.Name = "btnGuardarDatos";
-            btnGuardarDatos.Size = new Size(165, 34);
-            btnGuardarDatos.TabIndex = 6;
-            btnGuardarDatos.Text = "Guardar cambios";
-            btnGuardarDatos.Click += btnGuardarDatos_Click;
-            // 
-            // lblTituloHorarios
-            // 
-            lblTituloHorarios.AutoSize = true;
-            lblTituloHorarios.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblTituloHorarios.Location = new Point(15, 10);
-            lblTituloHorarios.Name = "lblTituloHorarios";
-            lblTituloHorarios.Size = new Size(395, 30);
-            lblTituloHorarios.TabIndex = 0;
-            lblTituloHorarios.Text = "Horarios de Atención del Consultorio";
-            // 
-            // lblDetalleHorarios
-            // 
-            lblDetalleHorarios.AutoSize = true;
-            lblDetalleHorarios.Font = new Font("Segoe UI", 10.5F);
-            lblDetalleHorarios.Location = new Point(15, 58);
-            lblDetalleHorarios.Name = "lblDetalleHorarios";
-            lblDetalleHorarios.Size = new Size(339, 125);
-            lblDetalleHorarios.TabIndex = 1;
-            lblDetalleHorarios.Text = "Franja horaria habilitada para turnos:\r\n\r\n• Apertura: 08:00 hs\r\n• Cierre: 21:00 hs\r\n• Duración mínima por turno: 15 minutos";
-            // 
-            // lblTituloSecretarios
-            // 
-            lblTituloSecretarios.AutoSize = true;
-            lblTituloSecretarios.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblTituloSecretarios.Location = new Point(15, 10);
-            lblTituloSecretarios.Name = "lblTituloSecretarios";
-            lblTituloSecretarios.Size = new Size(245, 30);
-            lblTituloSecretarios.TabIndex = 0;
-            lblTituloSecretarios.Text = "Gestión de Secretarios";
-            // 
-            // txtSecNombre
-            // 
-            txtSecNombre.Location = new Point(15, 45);
-            txtSecNombre.Name = "txtSecNombre";
-            txtSecNombre.PlaceholderText = "Nombre";
-            txtSecNombre.Size = new Size(130, 27);
-            txtSecNombre.TabIndex = 1;
-            // 
-            // txtSecApellido
-            // 
-            txtSecApellido.Location = new Point(155, 45);
-            txtSecApellido.Name = "txtSecApellido";
-            txtSecApellido.PlaceholderText = "Apellido";
-            txtSecApellido.Size = new Size(130, 27);
-            txtSecApellido.TabIndex = 2;
-            // 
-            // txtSecDni
-            // 
-            txtSecDni.Location = new Point(295, 45);
-            txtSecDni.Name = "txtSecDni";
-            txtSecDni.PlaceholderText = "DNI";
-            txtSecDni.Size = new Size(110, 27);
-            txtSecDni.TabIndex = 3;
-            // 
-            // txtSecCorreo
-            // 
-            txtSecCorreo.Location = new Point(15, 80);
-            txtSecCorreo.Name = "txtSecCorreo";
-            txtSecCorreo.PlaceholderText = "Correo";
-            txtSecCorreo.Size = new Size(185, 27);
-            txtSecCorreo.TabIndex = 4;
-            // 
-            // txtSecTel
-            // 
-            txtSecTel.Location = new Point(210, 80);
-            txtSecTel.Name = "txtSecTel";
-            txtSecTel.PlaceholderText = "Teléfono";
-            txtSecTel.Size = new Size(130, 27);
-            txtSecTel.TabIndex = 5;
-            // 
-            // txtSecPass
-            // 
-            txtSecPass.Location = new Point(350, 80);
-            txtSecPass.Name = "txtSecPass";
-            txtSecPass.PlaceholderText = "Contraseña";
-            txtSecPass.Size = new Size(140, 27);
-            txtSecPass.TabIndex = 6;
-            txtSecPass.UseSystemPasswordChar = true;
-            // 
-            // btnRegistrarSecretario
-            // 
-            btnRegistrarSecretario.Location = new Point(496, 41);
-            btnRegistrarSecretario.Name = "btnRegistrarSecretario";
-            btnRegistrarSecretario.Size = new Size(79, 35);
-            btnRegistrarSecretario.TabIndex = 7;
-            btnRegistrarSecretario.Text = "Registrar";
-            btnRegistrarSecretario.Click += btnRegistrarSecretario_Click;
-            // 
-            // dgvSecretarios
-            // 
-            dgvSecretarios.AllowUserToAddRows = false;
-            dgvSecretarios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvSecretarios.BackgroundColor = Color.White;
-            dgvSecretarios.ColumnHeadersHeight = 29;
-            dgvSecretarios.Location = new Point(15, 120);
-            dgvSecretarios.MultiSelect = false;
-            dgvSecretarios.Name = "dgvSecretarios";
-            dgvSecretarios.ReadOnly = true;
-            dgvSecretarios.RowHeadersVisible = false;
-            dgvSecretarios.RowHeadersWidth = 51;
-            dgvSecretarios.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSecretarios.Size = new Size(560, 245);
-            dgvSecretarios.TabIndex = 8;
-            // 
-            // btnEstadoSecretario
-            // 
-            btnEstadoSecretario.Location = new Point(15, 378);
-            btnEstadoSecretario.Name = "btnEstadoSecretario";
-            btnEstadoSecretario.Size = new Size(240, 32);
-            btnEstadoSecretario.TabIndex = 9;
-            btnEstadoSecretario.Text = "Activar / Dar de baja secretario";
-            btnEstadoSecretario.Click += btnEstadoSecretario_Click;
-            // 
-            // panelObrasS
-            // 
-            panelObrasS.BackColor = SystemColors.Control;
-            panelObrasS.Controls.Add(dgv);
-            panelObrasS.Controls.Add(label2);
-            panelObrasS.Controls.Add(label3);
-            panelObrasS.Controls.Add(textNombre);
-            panelObrasS.Controls.Add(label4);
-            panelObrasS.Controls.Add(buttonAg);
-            panelObrasS.Controls.Add(buttonActivarO);
-            panelObrasS.Dock = DockStyle.Fill;
-            panelObrasS.Location = new Point(0, 0);
-            panelObrasS.Name = "panelObrasS";
-            panelObrasS.Size = new Size(804, 536);
-            panelObrasS.TabIndex = 0;
-            // 
-            // dgv
-            // 
-            dgv.AllowUserToAddRows = false;
-            dgv.BackgroundColor = SystemColors.ButtonHighlight;
-            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgv.GridColor = SystemColors.ControlLight;
-            dgv.Location = new Point(16, 98);
-            dgv.Name = "dgv";
-            dgv.ReadOnly = true;
-            dgv.RowHeadersWidth = 51;
-            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgv.Size = new Size(557, 277);
-            dgv.TabIndex = 15;
-            dgv.CellContentClick += dgv_CellContentClick;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            label2.Location = new Point(15, 13);
-            label2.Name = "label2";
-            label2.Size = new Size(163, 30);
-            label2.TabIndex = 9;
-            label2.Text = "Obras Sociales";
-            label2.Click += label2_Click_1;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(15, 55);
-            label3.Name = "label3";
-            label3.Size = new Size(67, 20);
-            label3.TabIndex = 10;
-            label3.Text = "Nombre:";
-            // 
-            // textNombre
-            // 
-            textNombre.Location = new Point(82, 52);
-            textNombre.Name = "textNombre";
-            textNombre.Size = new Size(195, 27);
-            textNombre.TabIndex = 11;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(290, 55);
-            label4.Name = "label4";
-            label4.Size = new Size(0, 20);
-            label4.TabIndex = 12;
-            // 
-            // buttonAg
-            // 
-            buttonAg.Location = new Point(485, 50);
-            buttonAg.Name = "buttonAg";
-            buttonAg.Size = new Size(88, 29);
-            buttonAg.TabIndex = 13;
-            buttonAg.Text = "Agregar";
-            buttonAg.Click += buttonAg_Click;
-            // 
-            // buttonActivarO
-            // 
-            buttonActivarO.Location = new Point(15, 381);
-            buttonActivarO.Name = "buttonActivarO";
-            buttonActivarO.Size = new Size(240, 32);
-            buttonActivarO.TabIndex = 14;
-            buttonActivarO.Text = "Activar / Desactivar seleccionado";
-            buttonActivarO.Click += buttonActivarO_Click;
-            // 
             // FormConfiguracionOdontologo
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -676,22 +677,22 @@
             panelMenuConf.ResumeLayout(false);
             panelMenuConf.PerformLayout();
             panelContenidoConf.ResumeLayout(false);
-            panelContrasena.ResumeLayout(false);
-            panelContrasena.PerformLayout();
+            panelObrasS.ResumeLayout(false);
+            panelObrasS.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
+            panelDatos.ResumeLayout(false);
+            panelDatos.PerformLayout();
+            panelHorarios.ResumeLayout(false);
+            panelHorarios.PerformLayout();
+            panelSecretarios.ResumeLayout(false);
+            panelSecretarios.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvSecretarios).EndInit();
             panelTratamientos.ResumeLayout(false);
             panelTratamientos.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numDuracionTratamiento).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTratamientos).EndInit();
-            panelSecretarios.ResumeLayout(false);
-            panelSecretarios.PerformLayout();
-            panelHorarios.ResumeLayout(false);
-            panelHorarios.PerformLayout();
-            panelDatos.ResumeLayout(false);
-            panelDatos.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvSecretarios).EndInit();
-            panelObrasS.ResumeLayout(false);
-            panelObrasS.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
+            panelContrasena.ResumeLayout(false);
+            panelContrasena.PerformLayout();
             ResumeLayout(false);
         }
 
