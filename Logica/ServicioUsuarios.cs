@@ -11,11 +11,10 @@ namespace Sistema_Odontológico
         private readonly IRepositorio<Paciente> _repoPacientes;
 
         public ServicioUsuarios(IRepositorio<Odontologo> repoOdontologos,
-                                IRepositorio<Secretario> repoSecretarios,IRepositorio<Paciente> repoPacientes)
+                                IRepositorio<Secretario> repoSecretarios)
         {
             _repoOdontologos = repoOdontologos;
             _repoSecretarios = repoSecretarios;
-            _repoPacientes = repoPacientes;
         }
 
         public void Registrar(Odontologo odontologo)
@@ -96,12 +95,24 @@ namespace Sistema_Odontológico
                 || _repoSecretarios.ObtenerTodos().Any(s => s.DNI == normalizado);
         }
 
-        public bool DniUsadoPorPaciente(string dni)
+        //public bool DniUsadoPorPaciente(string dni)
+        //{
+        //    string normalizado = Validador.NormalizarDni(dni);
+        //    return _repoPacientes.ObtenerTodos().Any(p => p.DNI == normalizado);
+        //}
+
+        // busca a alguien del personal (odontólogo o secretario) por DNI
+        public Usuario BuscarPorDni(string dni)
         {
-            string normalizado = Validador.NormalizarDni(dni);
-            return _repoPacientes.ObtenerTodos().Any(p => p.DNI == normalizado);
+            dni = Validador.NormalizarDni(dni);
+            return (Usuario)_repoOdontologos.ObtenerTodos().FirstOrDefault(o => o.DNI == dni)
+                   ?? _repoSecretarios.ObtenerTodos().FirstOrDefault(s => s.DNI == dni);
         }
 
+        public Odontologo ObtenerOdontologoPorId(int id)
+        {
+            return _repoOdontologos.ObtenerPorId(id);
+        }
         private void ValidarNuevoUsuario(Usuario usuario) //sirve para no escribir lo mismo para odontologo y secretario por si luego se debe realizar una modificación en las condiciones, esto te permite hacerlo en un solo lugar
         {
             if (string.IsNullOrWhiteSpace(usuario.Nombre) || string.IsNullOrWhiteSpace(usuario.Apellido) ||
@@ -121,10 +132,10 @@ namespace Sistema_Odontológico
                 throw new InvalidOperationException("Ya existe un usuario con ese DNI.");
             }
 
-            if (DniUsadoPorPaciente(usuario.DNI))
-            {
-                throw new InvalidOperationException("Ese DNI ya está registrado como paciente.");
-            }
+            //if (DniUsadoPorPaciente(usuario.DNI))
+            //{
+            //    throw new InvalidOperationException("Ese DNI ya está registrado como paciente.");
+            //}
         }
 
         //

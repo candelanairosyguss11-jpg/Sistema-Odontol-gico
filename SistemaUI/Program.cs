@@ -35,6 +35,27 @@ namespace SistemaUI
                     DuracionMinutos = 30
                 });
             }
+            if (Servicios.Usuarios.ObtenerOdontologos().Count == 1)
+            {
+                var odontologo = new Odontologo
+                {
+                    Nombre = "Lautaro",
+                    Apellido = "Romero",
+                    DNI = "44444444",
+                    Correo = "lautaro.romero@gmail.com",
+                    Telefono = "8877665544"
+                };
+                odontologo.EstablecerContrasena("Admin1234");
+                Servicios.Usuarios.Registrar(odontologo);
+
+                // tratamiento base cargado para que pueda recibir turnos
+                Servicios.Tratamientos.Agregar(new Tratamiento
+                {
+                    OdontologoId = odontologo.Id,
+                    Nombre = "Consulta general",
+                    DuracionMinutos = 30
+                });
+            }
 
             if (Servicios.Usuarios.ObtenerSecretarios().Count == 0)
             {

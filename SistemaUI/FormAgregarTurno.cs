@@ -11,8 +11,8 @@ namespace SistemaUI
     {
         private const int HoraInicio = 8;
         private const int HoraFin = 21;
-
         private Paciente pacienteActual;
+        private Usuario personalActual;   // persona del centro que todavía no es paciente
 
         public FormAgregarTurno()
         {
@@ -125,7 +125,7 @@ namespace SistemaUI
         private void textDNI_TextChanged(object sender, EventArgs e)
         {
             // si cambian el DNI después de haber encontrado a alguien, se descarta ese paciente
-            if (pacienteActual != null)
+            if (pacienteActual != null || personalActual != null)
             {
                 LimpiarCamposPaciente();
                 HabilitarCamposPaciente(true);
@@ -143,28 +143,55 @@ namespace SistemaUI
                 return;
             }
 
+            // aviso temprano; el servicio también lo controla al guardar
+            if (Validador.NormalizarDni(dni) == Sesion.Actual?.DNI)
+            {
+                MessageBox.Show("No podés agendarte un turno a vos mismo. Pedile a otra persona del centro que lo haga.",
+                                "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            personalActual = null;
             pacienteActual = Servicios.Pacientes.BuscarPorDni(dni);
 
             if (pacienteActual != null)
             {
-                textNombre.Text = pacienteActual.Nombre;
-                textApellido.Text = pacienteActual.Apellido;
-                textDNI2.Text = pacienteActual.DNI;
-                textTelefono.Text = pacienteActual.Telefono;
-                textCorreo.Text = pacienteActual.Correo;
+                CargarDatosPersona(pacienteActual);
                 dateTimePicker1.Value = pacienteActual.FechaNacimiento.ToDateTime(TimeOnly.MinValue);
                 MostrarObraSocialDelPaciente();
 
-                HabilitarCamposPaciente(false); // la obra social sigue editable
+                HabilitarCamposPaciente(false);
                 MessageBox.Show("Paciente encontrado: " + pacienteActual.NombreCompleto, "Paciente existente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
-            else
+
+            // no es paciente todavía: se busca entre el personal del centro
+            Usuario personal = Servicios.Usuarios.BuscarPorDni(dni);
+
+            if (personal != null)
             {
-                LimpiarCamposPaciente();
-                textDNI2.Text = Validador.NormalizarDni(dni);
-                HabilitarCamposPaciente(true);
-                MessageBox.Show("No se encontró un paciente con ese DNI. Completá los datos de alta rápida.", "Nuevo paciente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                personalActual = personal;
+                CargarDatosPersona(personal);
+                HabilitarCamposPaciente(false);
+                dateTimePicker1.Enabled = true;   // el personal no tiene fecha de nacimiento cargada
+                MessageBox.Show(personal.NombreCompleto + " trabaja en el centro. Se cargaron sus datos; completá la fecha de nacimiento y la obra social.",
+                                "Personal del centro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
+
+            LimpiarCamposPaciente();
+            textDNI2.Text = Validador.NormalizarDni(dni);
+            HabilitarCamposPaciente(true);
+            MessageBox.Show("No se encontró un paciente con ese DNI. Completá los datos de alta rápida.", "Nuevo paciente", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void CargarDatosPersona(Persona p)
+        {
+            textNombre.Text = p.Nombre;
+            textApellido.Text = p.Apellido;
+            textDNI2.Text = p.DNI;
+            textTelefono.Text = p.Telefono;
+            textCorreo.Text = p.Correo;
         }
 
         private void MostrarObraSocialDelPaciente()
@@ -208,6 +235,7 @@ namespace SistemaUI
         private void LimpiarCamposPaciente()
         {
             pacienteActual = null;
+            personalActual = null;
             textNombre.Clear();
             textApellido.Clear();
             textDNI2.Clear();
@@ -244,6 +272,13 @@ namespace SistemaUI
                 if (comboBoxHora.SelectedItem == null)
                 {
                     throw new InvalidOperationException("Elegí la hora del turno.");
+                }
+
+                // la persona logueada no puede agendarse a sí misma (tampoco escribiendo su DNI en el alta rápida)
+                string dniDelTurno = pacienteActual?.DNI ?? Validador.NormalizarDni(textDNI2.Text);
+                if (dniDelTurno == Sesion.Actual?.DNI)
+                {
+                    throw new InvalidOperationException("No podés agendarte un turno a vos mismo. Pedile a otra persona del centro que lo haga.");
                 }
 
                 string obraSocial = comboBoxObraSocial.Text;
@@ -288,7 +323,7 @@ namespace SistemaUI
                     turno.TratamientosIds.Add(t.Id);
                 }
 
-                Servicios.Turnos.Agendar(turno);
+                Servicios.Turnos.Agendar(turno, Sesion.Actual);
 
                 MessageBox.Show("Turno agendado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 buttonVolver_Click(sender, e);
@@ -302,6 +337,7 @@ namespace SistemaUI
                 MostrarErrorAlGuardar(ex.Message, pacienteRegistradoAhora);
             }
         }
+
 
         private void MostrarErrorAlGuardar(string mensaje, bool pacienteRegistradoAhora)
         {
@@ -334,6 +370,7 @@ namespace SistemaUI
             FormTurnos turnos = Parent?.FindForm() as FormTurnos;
             BeginInvoke(new Action(() => turnos?.VolverAlMenu()));
         }
+
 
         // handlers vacíos que el Designer todavía referencia
         private void panelAltaRapida_Paint(object sender, PaintEventArgs e) { }

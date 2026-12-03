@@ -13,16 +13,13 @@ public class ContenedorServicios
 
     public ContenedorServicios()
     {
-        var repoPacientes = new RepositorioJson<Paciente>("pacientes.json");
-
         Usuarios = new ServicioUsuarios(
-            new RepositorioJson<Odontologo>("odontologos.json"),
-            new RepositorioJson<Secretario>("secretarios.json"),
-            repoPacientes);
+        new RepositorioJson<Odontologo>("odontologos.json"),
+        new RepositorioJson<Secretario>("secretarios.json"));
 
-        Pacientes = new ServicioPacientes(repoPacientes, Usuarios);
+        Pacientes = new ServicioPacientes(new RepositorioJson<Paciente>("pacientes.json"));
         Tratamientos = new ServicioTratamientos(new RepositorioJson<Tratamiento>("tratamientos.json"));
-        Turnos = new ServicioTurnos(new RepositorioJson<Turno>("turnos.json"), Pacientes, Tratamientos);
+        Turnos = new ServicioTurnos(new RepositorioJson<Turno>("turnos.json"), Pacientes, Tratamientos, Usuarios);
         Historias = new ServicioHistorias(new RepositorioJson<HistoriaClinica>("historias.json"), Pacientes, Tratamientos);
         ObrasSociales = new ServicioObraSocial(new RepositorioJson<ObraSocial>("obrassociales.json"));
     }

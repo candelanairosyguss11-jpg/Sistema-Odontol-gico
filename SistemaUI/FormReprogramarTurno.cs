@@ -71,7 +71,7 @@ namespace SistemaUI
             try
             {
                 DateTime nuevoInicio = dateTimePickerFechaTurno.Value.Date + dateTimePickerHora.Value.TimeOfDay;
-                Servicios.Turnos.Reprogramar(id, nuevoInicio, (int)numDuracion.Value);
+                Servicios.Turnos.Reprogramar(id, nuevoInicio, (int)numDuracion.Value, Sesion.Actual);
                 MessageBox.Show("Turno reprogramado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CargarTurnos();
             }

@@ -9,33 +9,32 @@ namespace Sistema_Odontológico
         private readonly IRepositorio<Paciente> _repoPacientes;
         private readonly ServicioUsuarios _servicioUsuarios;
 
-        public ServicioPacientes(IRepositorio<Paciente> repoPacientes, ServicioUsuarios servicioUsuarios)
+        public ServicioPacientes(IRepositorio<Paciente> repoPacientes)
         {
             _repoPacientes = repoPacientes;
-            _servicioUsuarios = servicioUsuarios;
         }
 
         public void Registrar(Paciente paciente)
         {
-            ValidarDatosObligatorios(paciente);
+            //ValidarDatosObligatorios(paciente);
 
-            if (ExisteDni(paciente.DNI, 0))
-            {
-                throw new InvalidOperationException("Ya existe un paciente con ese DNI.");
-            }
-            ValidarDniNoEsDeUsuario(paciente.DNI);
+            //if (ExisteDni(paciente.DNI, 0))
+            //{
+            //    throw new InvalidOperationException("Ya existe un paciente con ese DNI.");
+            //}
+            //ValidarDniNoEsDeUsuario(paciente.DNI);
             _repoPacientes.Agregar(paciente);
         }
 
         public void Actualizar(Paciente paciente)
         {
-            ValidarDatosObligatorios(paciente);
+            //ValidarDatosObligatorios(paciente);
 
-            if (ExisteDni(paciente.DNI, paciente.Id))
-            {
-                throw new InvalidOperationException("Ya existe otro paciente con ese DNI.");
-            }
-            ValidarDniNoEsDeUsuario(paciente.DNI);
+            //if (ExisteDni(paciente.DNI, paciente.Id))
+            //{
+            //    throw new InvalidOperationException("Ya existe otro paciente con ese DNI.");
+            //}
+            //ValidarDniNoEsDeUsuario(paciente.DNI);
             _repoPacientes.Actualizar(paciente);
         }
 

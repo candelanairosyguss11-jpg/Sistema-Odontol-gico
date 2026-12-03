@@ -11,6 +11,7 @@ namespace SistemaUI
         public FormConfiguracionOdontologo()
         {
             InitializeComponent();
+            txtSecDni.Leave += txtSecDni_Leave;
         }
 
         private void FormConfiguracionOdontologo_Load(object sender, EventArgs e)
@@ -18,6 +19,17 @@ namespace SistemaUI
             CentrarControles();
             MostrarSeccion(labelTratamientos, panelTratamientos);
             RecargarTratamientos();
+        }
+
+        private void txtSecDni_Leave(object sender, EventArgs e)
+        {
+            Paciente p = Servicios.Pacientes.BuscarPorDni(txtSecDni.Text);
+            if (p == null) return;
+
+            txtSecNombre.Text = p.Nombre;
+            txtSecApellido.Text = p.Apellido;
+            txtSecTel.Text = p.Telefono;
+            txtSecCorreo.Text = p.Correo;
         }
 
         private void MostrarSeccion(Label labelActivo, Panel panelActivo)
@@ -64,6 +76,7 @@ namespace SistemaUI
             MostrarSeccion(labelGestionSecreta, panelSecretarios);
             RecargarSecretarios();
         }
+
 
         // 1. Tratamientos
         private void RecargarTratamientos()
@@ -286,6 +299,11 @@ namespace SistemaUI
         }
 
         private void panelSecretarios_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void txtSecDni_TextChanged(object sender, EventArgs e)
         {
 
         }

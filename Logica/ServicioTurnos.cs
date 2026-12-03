@@ -13,24 +13,28 @@ namespace Sistema_Odontológico
         private readonly IRepositorio<Turno> _repoTurnos;
         private readonly ServicioPacientes _servicioPacientes;
         private readonly ServicioTratamientos _servicioTratamientos;
+        private readonly ServicioUsuarios _servicioUsuarios;
 
         public ServicioTurnos(IRepositorio<Turno> repoTurnos,
                               ServicioPacientes servicioPacientes,
-                              ServicioTratamientos servicioTratamientos)
+                              ServicioTratamientos servicioTratamientos,
+                              ServicioUsuarios servicioUsuarios)
         {
             _repoTurnos = repoTurnos;
             _servicioPacientes = servicioPacientes;
             _servicioTratamientos = servicioTratamientos;
+            _servicioUsuarios = servicioUsuarios;
         }
 
-        public void Agendar(Turno turno)
+        public void Agendar(Turno turno, Usuario agendadoPor)
         {
+            ValidarAutoAsignacion(turno, agendadoPor);
             ValidarTurno(turno, 0);
             _repoTurnos.Agregar(turno);
         }
 
         // crea un turno nuevo (copia del original con otra fecha/duración) y marca el original como Reprogramado
-        public Turno Reprogramar(int turnoId, DateTime nuevoInicio, int nuevaDuracion)
+        public Turno Reprogramar(int turnoId, DateTime nuevoInicio, int nuevaDuracion, Usuario realizadoPor)
         {
             Turno original = ObtenerTurnoExistente(turnoId);
 
@@ -49,6 +53,7 @@ namespace Sistema_Odontológico
             nuevo.TurnoOriginalId = original.Id;
 
             ValidarTurno(nuevo, original.Id); //se excluye el original para que no se superponga consigo mismo
+            ValidarAutoAsignacion(nuevo, realizadoPor);
 
             //recién acá, con todo validado, se modifica algo
             _repoTurnos.Agregar(nuevo);
@@ -56,6 +61,17 @@ namespace Sistema_Odontológico
             _repoTurnos.Actualizar(original);
 
             return nuevo;
+        }
+
+        // quien carga el turno no puede ser el paciente
+        private void ValidarAutoAsignacion(Turno turno, Usuario quien)
+        {
+            Paciente paciente = _servicioPacientes.ObtenerPorId(turno.PacienteId);
+
+            if (paciente != null && quien != null && quien.DNI == paciente.DNI)
+            {
+                throw new InvalidOperationException("No podés agendarte un turno a vos mismo. Pedile a otra persona del centro que lo haga.");
+            }
         }
 
         public void Cancelar(int turnoId)
@@ -118,9 +134,15 @@ namespace Sistema_Odontológico
 
         private void ValidarTurno(Turno turno, int idAExcluir)
         {
-            if (_servicioPacientes.ObtenerPorId(turno.PacienteId) == null)
+            Paciente paciente = _servicioPacientes.ObtenerPorId(turno.PacienteId);
+            if (paciente == null)
             {
                 throw new InvalidOperationException("El paciente no existe.");
+            }
+            Odontologo odontologo = _servicioUsuarios.ObtenerOdontologoPorId(turno.OdontologoId);
+            if (odontologo != null && odontologo.DNI == paciente.DNI)
+            {
+                throw new InvalidOperationException("Un odontólogo no puede atenderse a sí mismo.");
             }
             if (turno.OdontologoId <= 0)
             {
