@@ -168,8 +168,12 @@
             // 
             // panelContenidoConf
             // 
-            panelContenidoConf.Controls.Add(panelContrasena);
+            panelContenidoConf.Controls.Add(panelObrasS);
+            panelContenidoConf.Controls.Add(panelDatos);
+            panelContenidoConf.Controls.Add(panelHorarios);
             panelContenidoConf.Controls.Add(panelSecretarios);
+            panelContenidoConf.Controls.Add(panelTratamientos);
+            panelContenidoConf.Controls.Add(panelContrasena);
             panelContenidoConf.Location = new Point(199, 12);
             panelContenidoConf.Name = "panelContenidoConf";
             panelContenidoConf.Size = new Size(804, 536);
@@ -177,7 +181,6 @@
             // 
             // panelContrasena
             // 
-            panelContrasena.Controls.Add(panelTratamientos);
             panelContrasena.Controls.Add(lblTituloContrasena);
             panelContrasena.Controls.Add(lblPassActual);
             panelContrasena.Controls.Add(txtPassActual);
@@ -360,7 +363,6 @@
             // 
             // panelSecretarios
             // 
-            panelSecretarios.Controls.Add(panelHorarios);
             panelSecretarios.Controls.Add(lblTituloSecretarios);
             panelSecretarios.Controls.Add(txtSecNombre);
             panelSecretarios.Controls.Add(txtSecApellido);
@@ -380,7 +382,6 @@
             // 
             // panelHorarios
             // 
-            panelHorarios.Controls.Add(panelDatos);
             panelHorarios.Controls.Add(lblTituloHorarios);
             panelHorarios.Controls.Add(lblDetalleHorarios);
             panelHorarios.Dock = DockStyle.Fill;
@@ -588,9 +589,10 @@
             panelObrasS.Controls.Add(label4);
             panelObrasS.Controls.Add(buttonAg);
             panelObrasS.Controls.Add(buttonActivarO);
-            panelObrasS.Location = new Point(202, 12);
+            panelObrasS.Dock = DockStyle.Fill;
+            panelObrasS.Location = new Point(0, 0);
             panelObrasS.Name = "panelObrasS";
-            panelObrasS.Size = new Size(662, 536);
+            panelObrasS.Size = new Size(804, 536);
             panelObrasS.TabIndex = 0;
             // 
             // dgv
@@ -668,7 +670,6 @@
             ClientSize = new Size(1015, 630);
             Controls.Add(panelMenuConf);
             Controls.Add(panelContenidoConf);
-            Controls.Add(panelObrasS);
             Name = "FormConfiguracionOdontologo";
             Text = "Configuración - Odontólogo";
             Load += FormConfiguracionOdontologo_Load;
