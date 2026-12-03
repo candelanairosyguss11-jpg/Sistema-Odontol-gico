@@ -28,6 +28,7 @@ namespace SistemaUI
             Diseno.AjustarCentrado(this, panelCentral);
 
             comboTipo.DataSource = Enum.GetValues(typeof(TipoEstudio));
+            ActualizarOpcionesPorTipo();
             CargarEstudios();
         }
 
@@ -110,7 +111,21 @@ namespace SistemaUI
 
         private void comboTipo_SelectedIndexChanged(object sender, EventArgs e)
         {
+            ActualizarOpcionesPorTipo();
+        }
 
+        private void ActualizarOpcionesPorTipo()
+        {
+            if (comboTipo.SelectedItem is not TipoEstudio tipo) return;
+
+            bool permiteArchivo = tipo != TipoEstudio.Tomografia;
+            bool permiteEnlace = tipo == TipoEstudio.Tomografia || tipo == TipoEstudio.Otro;
+
+            buttonAdjuntar.Enabled = permiteArchivo;
+
+            buttonAgregar.Enabled = permiteEnlace;
+            textEnlace.Enabled = permiteEnlace;
+            if (!permiteEnlace) textEnlace.Clear();   // no queda un enlace escrito de otro tipo
         }
     }
 }
