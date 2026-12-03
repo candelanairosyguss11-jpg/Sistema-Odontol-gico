@@ -83,7 +83,8 @@
             // 
             // dateTimePickerHora
             // 
-            dateTimePickerHora.Format = DateTimePickerFormat.Time;
+            dateTimePickerHora.CustomFormat = "HH:mm";
+            dateTimePickerHora.Format = DateTimePickerFormat.Custom;
             dateTimePickerHora.Location = new Point(553, 478);
             dateTimePickerHora.Name = "dateTimePickerHora";
             dateTimePickerHora.ShowUpDown = true;
@@ -156,6 +157,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1307, 667);
             panel1.TabIndex = 31;
+            panel1.Paint += panel1_Paint_1;
             // 
             // FormReprogramarTurno
             // 

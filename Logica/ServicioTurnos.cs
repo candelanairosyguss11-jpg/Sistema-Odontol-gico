@@ -156,7 +156,7 @@ namespace Sistema_Odontológico
             long bloque = TimeSpan.FromMinutes(BloqueMinutos).Ticks;
             if (turno.Inicio.TimeOfDay.Ticks % bloque != 0)
             {
-                throw new ArgumentException("Los turnos deben empezar en horarios de 15 minutos (:00, :15, :30 o :45).");
+                throw new ArgumentException("Los turnos deben empezar en horarios de 30 minutos (:00 o :30).");
             }
 
             if (turno.Inicio < DateTime.Now)

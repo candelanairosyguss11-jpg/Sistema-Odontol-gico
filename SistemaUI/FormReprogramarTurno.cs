@@ -18,6 +18,7 @@ namespace SistemaUI
         private void FormReprogramarTurno_Load(object sender, EventArgs e)
         {
             CentrarControles();
+           
             panelReprogramar.ReadOnly = true;
             panelReprogramar.AllowUserToAddRows = false;
             panelReprogramar.MultiSelect = false;
@@ -70,7 +71,8 @@ namespace SistemaUI
 
             try
             {
-                DateTime nuevoInicio = dateTimePickerFechaTurno.Value.Date + dateTimePickerHora.Value.TimeOfDay;
+                TimeSpan hora = new TimeSpan(dateTimePickerHora.Value.Hour, dateTimePickerHora.Value.Minute, 0);
+                DateTime nuevoInicio = dateTimePickerFechaTurno.Value.Date + hora;
                 Servicios.Turnos.Reprogramar(id, nuevoInicio, (int)numDuracion.Value, Sesion.Actual);
                 MessageBox.Show("Turno reprogramado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CargarTurnos();
@@ -115,6 +117,11 @@ namespace SistemaUI
                 c.Top += nuevoInicioY - minY;
             }
             this.ResumeLayout();
+        }
+
+        private void panel1_Paint_1(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
