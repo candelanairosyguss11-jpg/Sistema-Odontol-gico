@@ -68,8 +68,8 @@
             label1.Name = "label1";
             label1.Size = new Size(194, 40);
             label1.TabIndex = 0;
-            label1.Text = "Nombre :";
-            label1.TextAlign = ContentAlignment.MiddleCenter;
+            label1.Text = "Nombre:";
+            label1.TextAlign = ContentAlignment.MiddleRight;
             label1.Click += label1_Click;
             // 
             // label2
@@ -80,8 +80,8 @@
             label2.Name = "label2";
             label2.Size = new Size(194, 40);
             label2.TabIndex = 1;
-            label2.Text = "Teléfono :";
-            label2.TextAlign = ContentAlignment.MiddleCenter;
+            label2.Text = "Teléfono:";
+            label2.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label3
             // 
@@ -91,8 +91,8 @@
             label3.Name = "label3";
             label3.Size = new Size(194, 40);
             label3.TabIndex = 2;
-            label3.Text = "Correo :";
-            label3.TextAlign = ContentAlignment.MiddleCenter;
+            label3.Text = "Correo:";
+            label3.TextAlign = ContentAlignment.MiddleRight;
             label3.Click += label3_Click;
             // 
             // label4
@@ -103,8 +103,8 @@
             label4.Name = "label4";
             label4.Size = new Size(194, 40);
             label4.TabIndex = 3;
-            label4.Text = "Fecha de Nacimiento :";
-            label4.TextAlign = ContentAlignment.MiddleCenter;
+            label4.Text = "Fecha de Nacimiento:";
+            label4.TextAlign = ContentAlignment.MiddleRight;
             label4.Click += label4_Click;
             // 
             // label5
@@ -115,8 +115,8 @@
             label5.Name = "label5";
             label5.Size = new Size(194, 40);
             label5.TabIndex = 4;
-            label5.Text = "Obra Social :";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
+            label5.Text = "Obra Social:";
+            label5.TextAlign = ContentAlignment.MiddleRight;
             label5.Click += label5_Click;
             // 
             // label6
@@ -127,8 +127,8 @@
             label6.Name = "label6";
             label6.Size = new Size(194, 40);
             label6.TabIndex = 5;
-            label6.Text = "DNI :";
-            label6.TextAlign = ContentAlignment.MiddleCenter;
+            label6.Text = "DNI:";
+            label6.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label7
             // 
@@ -138,8 +138,8 @@
             label7.Name = "label7";
             label7.Size = new Size(194, 40);
             label7.TabIndex = 6;
-            label7.Text = "Num. de Afiliado :";
-            label7.TextAlign = ContentAlignment.MiddleCenter;
+            label7.Text = "Num. de Afiliado:";
+            label7.TextAlign = ContentAlignment.MiddleRight;
             label7.Click += label7_Click;
             // 
             // label8
@@ -150,8 +150,8 @@
             label8.Name = "label8";
             label8.Size = new Size(194, 23);
             label8.TabIndex = 7;
-            label8.Text = "Alergias :";
-            label8.TextAlign = ContentAlignment.MiddleCenter;
+            label8.Text = "Alergias:";
+            label8.TextAlign = ContentAlignment.MiddleRight;
             label8.Click += label8_Click;
             // 
             // label9
@@ -162,8 +162,8 @@
             label9.Name = "label9";
             label9.Size = new Size(194, 23);
             label9.TabIndex = 8;
-            label9.Text = "Antecedentes :";
-            label9.TextAlign = ContentAlignment.MiddleCenter;
+            label9.Text = "Antecedentes:";
+            label9.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label10
             // 
@@ -173,8 +173,8 @@
             label10.Name = "label10";
             label10.Size = new Size(194, 23);
             label10.TabIndex = 9;
-            label10.Text = "Motivos de Consulta :";
-            label10.TextAlign = ContentAlignment.MiddleCenter;
+            label10.Text = "Motivos de Consulta:";
+            label10.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label11
             // 
@@ -184,8 +184,8 @@
             label11.Name = "label11";
             label11.Size = new Size(194, 23);
             label11.TabIndex = 10;
-            label11.Text = "Medicación :";
-            label11.TextAlign = ContentAlignment.MiddleCenter;
+            label11.Text = "Medicación:";
+            label11.TextAlign = ContentAlignment.MiddleRight;
             label11.Click += label11_Click;
             // 
             // textNombre
@@ -211,8 +211,8 @@
             label12.Name = "label12";
             label12.Size = new Size(194, 40);
             label12.TabIndex = 13;
-            label12.Text = "Apellido :";
-            label12.TextAlign = ContentAlignment.MiddleCenter;
+            label12.Text = "Apellido:";
+            label12.TextAlign = ContentAlignment.MiddleRight;
             label12.Click += label12_Click;
             // 
             // textDNI
