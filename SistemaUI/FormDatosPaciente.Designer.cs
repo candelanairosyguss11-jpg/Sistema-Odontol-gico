@@ -349,6 +349,7 @@
             tablaDatos.Controls.Add(textAlergias, 1, 9);
             tablaDatos.Controls.Add(textAntecedentes, 1, 8);
             tablaDatos.Controls.Add(textNumAfiliado, 1, 7);
+            tablaDatos.Dock = DockStyle.Fill;
             tablaDatos.Location = new Point(0, 0);
             tablaDatos.Name = "tablaDatos";
             tablaDatos.Padding = new Padding(40, 20, 40, 20);
