@@ -32,7 +32,7 @@
             textDNI = new TextBox();
             buttonReprogramar = new Button();
             panelReprogramar = new DataGridView();
-            dateTimePickerHora = new DateTimePicker();
+            comboBoxHora = new ComboBox();
             labelDuracion = new Label();
             numDuracion = new NumericUpDown();
             label7 = new Label();
@@ -81,15 +81,14 @@
             panelReprogramar.Size = new Size(914, 299);
             panelReprogramar.TabIndex = 14;
             // 
-            // dateTimePickerHora
+            // comboBoxHora
             // 
-            dateTimePickerHora.CustomFormat = "HH:mm";
-            dateTimePickerHora.Format = DateTimePickerFormat.Custom;
-            dateTimePickerHora.Location = new Point(553, 478);
-            dateTimePickerHora.Name = "dateTimePickerHora";
-            dateTimePickerHora.ShowUpDown = true;
-            dateTimePickerHora.Size = new Size(250, 27);
-            dateTimePickerHora.TabIndex = 30;
+            comboBoxHora.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxHora.FormattingEnabled = true;
+            comboBoxHora.Location = new Point(553, 478);
+            comboBoxHora.Name = "comboBoxHora";
+            comboBoxHora.Size = new Size(250, 28);
+            comboBoxHora.TabIndex = 30;
             // 
             // labelDuracion
             // 
@@ -143,7 +142,7 @@
             // panel1
             // 
             panel1.Anchor = AnchorStyles.None;
-            panel1.Controls.Add(dateTimePickerHora);
+            panel1.Controls.Add(comboBoxHora);
             panel1.Controls.Add(labelDuracion);
             panel1.Controls.Add(numDuracion);
             panel1.Controls.Add(label7);
@@ -157,7 +156,6 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1307, 667);
             panel1.TabIndex = 31;
-            panel1.Paint += panel1_Paint_1;
             // 
             // FormReprogramarTurno
             // 
@@ -180,7 +178,7 @@
         private TextBox textDNI;
         private Button buttonReprogramar;
         private DataGridView panelReprogramar;
-        private DateTimePicker dateTimePickerHora;
+        private ComboBox comboBoxHora;
         private Label labelDuracion;
         private NumericUpDown numDuracion;
         private Label label7;

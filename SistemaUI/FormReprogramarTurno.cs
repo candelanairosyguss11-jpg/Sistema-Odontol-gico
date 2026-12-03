@@ -3,11 +3,14 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using System.Collections.Generic;
 
 namespace SistemaUI
 {
     public partial class FormReprogramarTurno : Form
     {
+        private const int HoraInicio = 8;
+        private const int HoraFin = 21;
         private Paciente paciente;
 
         public FormReprogramarTurno()
@@ -18,7 +21,7 @@ namespace SistemaUI
         private void FormReprogramarTurno_Load(object sender, EventArgs e)
         {
             CentrarControles();
-           
+
             panelReprogramar.ReadOnly = true;
             panelReprogramar.AllowUserToAddRows = false;
             panelReprogramar.MultiSelect = false;
@@ -26,6 +29,21 @@ namespace SistemaUI
             panelReprogramar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             panelReprogramar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dateTimePickerFechaTurno.MinDate = DateTime.Today;
+
+            CargarHoras();
+        }
+
+        private void CargarHoras()
+        {
+            List<string> horas = new List<string>();
+
+            for (int minutos = HoraInicio * 60; minutos < HoraFin * 60; minutos += ServicioTurnos.BloqueMinutos)
+            {
+                horas.Add(TimeSpan.FromMinutes(minutos).ToString(@"hh\:mm"));
+            }
+
+            comboBoxHora.DataSource = horas;
+            comboBoxHora.SelectedIndex = 0;
         }
 
         private void CargarTurnos()
@@ -61,17 +79,29 @@ namespace SistemaUI
 
         private void buttonReprogramar_Click(object sender, EventArgs e)
         {
-            if (panelReprogramar.CurrentRow == null)
+            if (paciente == null)
             {
-                MessageBox.Show("Elegí un turno de la lista.");
+                MessageBox.Show("Primero buscá un paciente por DNI.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int id = (int)panelReprogramar.CurrentRow.Cells["Id"].Value;
+            if (panelReprogramar.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Elegí un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (comboBoxHora.SelectedItem == null)
+            {
+                MessageBox.Show("Elegí la hora del turno.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int id = (int)panelReprogramar.SelectedRows[0].Cells["Id"].Value;
 
             try
             {
-                TimeSpan hora = new TimeSpan(dateTimePickerHora.Value.Hour, dateTimePickerHora.Value.Minute, 0);
+                TimeSpan hora = TimeSpan.Parse(comboBoxHora.SelectedItem.ToString());
                 DateTime nuevoInicio = dateTimePickerFechaTurno.Value.Date + hora;
                 Servicios.Turnos.Reprogramar(id, nuevoInicio, (int)numDuracion.Value, Sesion.Actual);
                 MessageBox.Show("Turno reprogramado correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -88,8 +118,6 @@ namespace SistemaUI
             var turnos = Parent?.FindForm() as FormTurnos;
             BeginInvoke(new Action(() => turnos?.VolverAlMenu()));
         }
-
-        private void panel1_Paint(object sender, PaintEventArgs e) { }
 
         private void CentrarControles()
         {
@@ -117,11 +145,6 @@ namespace SistemaUI
                 c.Top += nuevoInicioY - minY;
             }
             this.ResumeLayout();
-        }
-
-        private void panel1_Paint_1(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

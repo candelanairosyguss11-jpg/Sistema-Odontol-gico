@@ -112,7 +112,6 @@
             panelAltaRapida.Name = "panelAltaRapida";
             panelAltaRapida.Size = new Size(809, 808);
             panelAltaRapida.TabIndex = 9;
-            panelAltaRapida.Paint += panelAltaRapida_Paint;
             // 
             // textNumAfiliado
             // 
@@ -147,7 +146,6 @@
             label9.Size = new Size(89, 20);
             label9.TabIndex = 26;
             label9.Text = "Obra Social:";
-            label9.Click += label9_Click;
             // 
             // label8
             // 
@@ -176,7 +174,6 @@
             labelDuracion.Size = new Size(72, 20);
             labelDuracion.TabIndex = 23;
             labelDuracion.Text = "Duración:";
-            labelDuracion.Click += label8_Click;
             // 
             // numDuracion
             // 
@@ -188,7 +185,6 @@
             numDuracion.Size = new Size(150, 27);
             numDuracion.TabIndex = 22;
             numDuracion.Value = new decimal(new int[] { 30, 0, 0, 0 });
-            numDuracion.ValueChanged += numericUpDown1_ValueChanged;
             // 
             // label7
             // 
@@ -198,7 +194,6 @@
             label7.Size = new Size(45, 20);
             label7.TabIndex = 21;
             label7.Text = "Hora:";
-            label7.Click += label7_Click_2;
             // 
             // buttonBuscarDNI
             // 
@@ -226,7 +221,6 @@
             dateTimePickerFechaTurno.Name = "dateTimePickerFechaTurno";
             dateTimePickerFechaTurno.Size = new Size(250, 27);
             dateTimePickerFechaTurno.TabIndex = 19;
-            dateTimePickerFechaTurno.ValueChanged += dateTimePickerFechaTurno_ValueChanged;
             // 
             // labelTratamiento
             // 
@@ -236,7 +230,6 @@
             labelTratamiento.Size = new Size(92, 20);
             labelTratamiento.TabIndex = 18;
             labelTratamiento.Text = "Tratamiento:";
-            labelTratamiento.Click += label7_Click_1;
             // 
             // checkedListBoxTratamientos
             // 
@@ -264,7 +257,6 @@
             labelOdontologo.Size = new Size(94, 20);
             labelOdontologo.TabIndex = 15;
             labelOdontologo.Text = "Odontólogo:";
-            labelOdontologo.Click += label7_Click;
             // 
             // buttonCancelar
             // 
@@ -318,7 +310,6 @@
             textCorreo.Name = "textCorreo";
             textCorreo.Size = new Size(207, 27);
             textCorreo.TabIndex = 9;
-            textCorreo.TextChanged += textCorreo_TextChanged;
             // 
             // label4
             // 
@@ -335,7 +326,6 @@
             textTelefono.Name = "textTelefono";
             textTelefono.Size = new Size(207, 27);
             textTelefono.TabIndex = 7;
-            textTelefono.TextChanged += textTelefono_TextChanged;
             // 
             // label3
             // 
@@ -352,7 +342,6 @@
             textDNI2.Name = "textDNI2";
             textDNI2.Size = new Size(208, 27);
             textDNI2.TabIndex = 5;
-            textDNI2.TextChanged += textDNI2_TextChanged;
             // 
             // label2
             // 
@@ -362,7 +351,6 @@
             label2.Size = new Size(69, 20);
             label2.TabIndex = 4;
             label2.Text = "Apellido:";
-            label2.Click += label2_Click;
             // 
             // textApellido
             // 
@@ -396,7 +384,6 @@
             labelPaciente.Size = new Size(132, 20);
             labelPaciente.TabIndex = 0;
             labelPaciente.Text = "Datos del Paciente";
-            labelPaciente.Click += labelPaciente_Click;
             // 
             // FormAgregarTurno
             // 
