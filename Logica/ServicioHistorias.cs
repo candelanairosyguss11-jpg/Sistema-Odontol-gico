@@ -90,19 +90,19 @@ namespace Sistema_Odontológico
             _repoHistorias.Actualizar(historia);
         }
 
-        public void AgregarEstudioEnlace(int historiaId, Odontologo autor, string enlace, string comentario)
+        public void AgregarEstudioEnlace(int historiaId, Odontologo autor, string enlace, TipoEstudio tipo, string comentario)
         {
             HistoriaClinica historia = ObtenerHistoriaExistente(historiaId);
 
             if (!Validador.EsEnlaceValido(enlace))
             {
-                throw new ArgumentException("El enlace ingresado no es válido.");
+                throw new ArgumentException("El enlace ingresado no es válido. Tiene que empezar con http:// o https://");
             }
 
             Estudio estudio = new Estudio();
-            estudio.Tipo = TipoEstudio.Tomografia;
+            estudio.Tipo = tipo;
             estudio.Enlace = enlace;
-            estudio.NombreOriginal = "Tomografía (enlace)";
+            estudio.NombreOriginal = tipo + " (enlace)";
             estudio.Comentario = comentario;
             estudio.SubidoPorOdontologoId = autor.Id;
 

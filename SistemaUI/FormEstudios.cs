@@ -72,8 +72,7 @@ namespace SistemaUI
         {
             try
             {
-                Servicios.Historias.AgregarEstudioEnlace(historia.Id, Sesion.OdontologoActual,
-                    textEnlace.Text.Trim(), textAdjuntar.Text.Trim());
+                Servicios.Historias.AgregarEstudioEnlace(historia.Id, Sesion.OdontologoActual, textEnlace.Text.Trim(), (TipoEstudio)comboTipo.SelectedItem, textAdjuntar.Text.Trim());
                 textEnlace.Clear();
                 textAdjuntar.Clear();
                 CargarEstudios();
