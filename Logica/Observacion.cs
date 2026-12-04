@@ -5,8 +5,8 @@ namespace Sistema_Odontológico
     public class Observacion
     {
         public DateTime Fecha { get; set; } = DateTime.Now;
-        public int OdontologoId { get; set; }
-        public int? TurnoId { get; set; } // opcional. turno al que se vincula
+        public int OdontologoId { get; set; } //ASOCIACION
+        public int? TurnoId { get; set; } // ASOCIACION opcional. turno al que se vincula
 
         public string Texto
         {

@@ -25,7 +25,7 @@ namespace Sistema_Odontológico
 
         public bool Activo { get; set; } = true; // baja lógica, como los tratamientos
 
-        public override string ToString()
+        public override string ToString()// POLIMORFISMO de la clae base object
         {
             return Nombre;
         }

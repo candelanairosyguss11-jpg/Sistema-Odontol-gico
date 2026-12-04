@@ -10,10 +10,10 @@ namespace Sistema_Odontológico
         private static readonly TimeSpan HoraCierre = TimeSpan.FromHours(21); //solo hasta las 21hs
         public const int BloqueMinutos = 30;
 
-        private readonly IRepositorio<Turno> _repoTurnos;
-        private readonly ServicioPacientes _servicioPacientes;
-        private readonly ServicioTratamientos _servicioTratamientos;
-        private readonly ServicioUsuarios _servicioUsuarios;
+        private readonly IRepositorio<Turno> _repoTurnos; // ASOCIACION
+        private readonly ServicioPacientes _servicioPacientes; // ASOCIACION
+        private readonly ServicioTratamientos _servicioTratamientos; // ASOCIACION
+        private readonly ServicioUsuarios _servicioUsuarios; // ASOCIACION
 
         public ServicioTurnos(IRepositorio<Turno> repoTurnos,
                               ServicioPacientes servicioPacientes,
@@ -26,7 +26,7 @@ namespace Sistema_Odontológico
             _servicioUsuarios = servicioUsuarios;
         }
 
-        public void Agendar(Turno turno, Usuario agendadoPor)
+        public void Agendar(Turno turno, Usuario agendadoPor)// POLIMORFISMO
         {
             ValidarAutoAsignacion(turno, agendadoPor);
             ValidarTurno(turno, 0);

@@ -11,7 +11,7 @@ public class ContenedorServicios
     public ServicioObraSocial ObrasSociales { get; }
     
 
-    public ContenedorServicios()
+    public ContenedorServicios()//COMPOSICION con todos los servicios del sistema
     {
         Usuarios = new ServicioUsuarios(
         new RepositorioJson<Odontologo>("odontologos.json"),

@@ -6,7 +6,7 @@ namespace Sistema_Odontológico
 {
     public class ServicioPacientes
     {
-        private readonly IRepositorio<Paciente> _repoPacientes;
+        private readonly IRepositorio<Paciente> _repoPacientes;// ASOCIACION
         private readonly ServicioUsuarios _servicioUsuarios;
 
         public ServicioPacientes(IRepositorio<Paciente> repoPacientes, ServicioUsuarios servicioUsuarios)

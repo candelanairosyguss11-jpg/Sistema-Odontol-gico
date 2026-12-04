@@ -5,7 +5,7 @@ namespace Sistema_Odontológico
     public class Tratamiento : IEntidad
     {
         public int Id { get; set; }
-        public int OdontologoId { get; set; }
+        public int OdontologoId { get; set; } // ASOCIACION
 
         public string Nombre
         {
@@ -36,7 +36,7 @@ namespace Sistema_Odontológico
 
         public bool Activo { get; set; } = true; // baja lógica para no romper turnos viejos
 
-        public override string ToString()
+        public override string ToString() //POLIMORFISMO de object
         {
             return Nombre; // útil para mostrarlo en listas desplegables
         }

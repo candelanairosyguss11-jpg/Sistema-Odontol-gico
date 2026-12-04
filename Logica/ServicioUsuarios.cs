@@ -6,9 +6,8 @@ namespace Sistema_Odontológico
 {
     public class ServicioUsuarios
     {
-        private readonly IRepositorio<Odontologo> _repoOdontologos; //para que el servicio no sepa que hay un JSON detrás (inyección de dependencias)
-        private readonly IRepositorio<Secretario> _repoSecretarios;
-        private readonly IRepositorio<Paciente> _repoPacientes;
+        private readonly IRepositorio<Odontologo> _repoOdontologos;// ASOCIACION //para que el servicio no sepa que hay un JSON detrás (inyección de dependencias)
+        private readonly IRepositorio<Secretario> _repoSecretarios; // ASOCIACION
 
         public ServicioUsuarios(IRepositorio<Odontologo> repoOdontologos,
                                 IRepositorio<Secretario> repoSecretarios)
@@ -17,12 +16,12 @@ namespace Sistema_Odontológico
             _repoSecretarios = repoSecretarios;
         }
 
-        public void Registrar(Odontologo odontologo)
+        public void Registrar(Odontologo odontologo)// POLIMORFISMO 1 (por sobrecarga, elige entre 1 y 2, y se ejecutan de acuerdo al tipo de objeto)
         {
             ValidarNuevoUsuario(odontologo);
             _repoOdontologos.Agregar(odontologo);
         }
-        public void Registrar(Secretario secretario)
+        public void Registrar(Secretario secretario)// POLIMORFISMO 2
         {
             ValidarNuevoUsuario(secretario);
             _repoSecretarios.Agregar(secretario);
@@ -53,7 +52,7 @@ namespace Sistema_Odontológico
             return secretario;
         }
 
-        public void CambiarContrasena(Usuario usuario, string actual, string nueva)
+        public void CambiarContrasena(Usuario usuario, string actual, string nueva) // POLIMORFISMO
         {
             if (!usuario.VerificarContrasena(actual))
             {
@@ -87,7 +86,7 @@ namespace Sistema_Odontológico
             return _repoSecretarios.ObtenerTodos().OrderBy(s => s.Apellido).ToList();
         }
 
-        public bool DniUsadoPorUsuario(string dni)
+        public bool DniUsadoPorUsuario(string dni) // POLIMORFISMO
         {
             string normalizado = Validador.NormalizarDni(dni);
             return _repoOdontologos.ObtenerTodos().Any(o => o.DNI == normalizado)
@@ -95,7 +94,7 @@ namespace Sistema_Odontológico
         }
 
         // busca a alguien del personal (odontólogo o secretario) por DNI
-        public Usuario BuscarPorDni(string dni)
+        public Usuario BuscarPorDni(string dni) // POLIMORFISMO
         {
             dni = Validador.NormalizarDni(dni);
             return (Usuario)_repoOdontologos.ObtenerTodos().FirstOrDefault(o => o.DNI == dni)
@@ -106,7 +105,7 @@ namespace Sistema_Odontológico
         {
             return _repoOdontologos.ObtenerPorId(id);
         }
-        private void ValidarNuevoUsuario(Usuario usuario) //sirve para no escribir lo mismo para odontologo y secretario por si luego se debe realizar una modificación en las condiciones, esto te permite hacerlo en un solo lugar
+        private void ValidarNuevoUsuario(Usuario usuario) // POLIMORFISMO//sirve para no escribir lo mismo para odontologo y secretario por si luego se debe realizar una modificación en las condiciones, esto te permite hacerlo en un solo lugar
         {
             if (string.IsNullOrWhiteSpace(usuario.Nombre) || string.IsNullOrWhiteSpace(usuario.Apellido) ||
                 string.IsNullOrWhiteSpace(usuario.DNI) || string.IsNullOrWhiteSpace(usuario.Correo) ||
@@ -126,7 +125,7 @@ namespace Sistema_Odontológico
             }
         }
 
-        public void ActualizarDatos(Usuario usuario)
+        public void ActualizarDatos(Usuario usuario) // POLIMORFISMO
         {
             if (usuario is Odontologo odontologo)
             {

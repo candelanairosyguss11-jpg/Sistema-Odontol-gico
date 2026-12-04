@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace Sistema_Odontológico
 {
-    public abstract class Persona : IEntidad // INTERFAZ
+    public abstract class Persona : IEntidad // INTERFAZ //SUPERCLASE de Usuario y Paciente
     {
         public int Id { get; set; } // de IEntidad
         public string Nombre

@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace Sistema_Odontológico
 {
     public enum TipoEstudio { Radiografia, Fotografia, Tomografia, Otro }
-    public class Estudio : Documento // HERENCIA
+    public class Estudio : Documento // HERENCIA //Clase Abstracta: SUBCLASE de DOCUMENTO
     {
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public TipoEstudio Tipo { get; set; }

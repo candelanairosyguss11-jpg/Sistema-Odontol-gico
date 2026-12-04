@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace Sistema_Odontológico
 {
-    public class Paciente : Persona // HERENCIA
+    public class Paciente : Persona // HERENCIA //SUBCLASE de PERSONA
     {
         public DateOnly FechaNacimiento 
         { 
@@ -36,7 +36,7 @@ namespace Sistema_Odontológico
                 return edad;
             }
         }
-        public string ObraSocial { get; set; } = string.Empty;
+        public string ObraSocial { get; set; } = string.Empty; // ASOCIACION debil
         public string NumAfiliado { get; set; } = string.Empty;
         public string Domicilio { get; set; } = string.Empty;
 

@@ -10,7 +10,7 @@ namespace Sistema_Odontológico
 {
     public class ServicioObraSocial
     {
-        private readonly IRepositorio<ObraSocial> _repo;
+        private readonly IRepositorio<ObraSocial> _repo; // ASOCIACION
 
         public ServicioObraSocial(IRepositorio<ObraSocial> repo)
         {
