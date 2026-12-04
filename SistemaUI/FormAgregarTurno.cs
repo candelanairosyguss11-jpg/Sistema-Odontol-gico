@@ -370,21 +370,5 @@ namespace SistemaUI
             FormTurnos turnos = Parent?.FindForm() as FormTurnos;
             BeginInvoke(new Action(() => turnos?.VolverAlMenu()));
         }
-
-
-        // handlers vacíos que el Designer todavía referencia
-        private void panelAltaRapida_Paint(object sender, PaintEventArgs e) { }
-        private void label7_Click(object sender, EventArgs e) { }
-        private void label7_Click_1(object sender, EventArgs e) { }
-        private void label7_Click_2(object sender, EventArgs e) { }
-        private void label8_Click(object sender, EventArgs e) { }
-        private void label9_Click(object sender, EventArgs e) { }
-        private void label2_Click(object sender, EventArgs e) { }
-        private void labelPaciente_Click(object sender, EventArgs e) { }
-        private void dateTimePickerFechaTurno_ValueChanged(object sender, EventArgs e) { }
-        private void numericUpDown1_ValueChanged(object sender, EventArgs e) { }
-        private void textCorreo_TextChanged(object sender, EventArgs e) { }
-        private void textDNI2_TextChanged(object sender, EventArgs e) { }
-        private void textTelefono_TextChanged(object sender, EventArgs e) { }
     }
 }
