@@ -20,7 +20,7 @@ namespace SistemaUI
 
         private void FormReprogramarTurno_Load(object sender, EventArgs e)
         {
-            CentrarControles();
+            Diseno.CentrarContenido(this);
 
             panelReprogramar.ReadOnly = true;
             panelReprogramar.AllowUserToAddRows = false;
@@ -111,40 +111,6 @@ namespace SistemaUI
             {
                 MessageBox.Show(ex.Message, "No se pudo reprogramar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-        }
-
-        private void buttonVolver_Click(object sender, EventArgs e)
-        {
-            var turnos = Parent?.FindForm() as FormTurnos;
-            BeginInvoke(new Action(() => turnos?.VolverAlMenu()));
-        }
-
-        private void CentrarControles()
-        {
-            if (this.Controls.Count == 0) return;
-
-            int minX = int.MaxValue, minY = int.MaxValue;
-            int maxX = int.MinValue, maxY = int.MinValue;
-
-            foreach (Control c in this.Controls)
-            {
-                if (!c.Visible) continue;
-                if (c.Left < minX) minX = c.Left;
-                if (c.Top < minY) minY = c.Top;
-                if (c.Right > maxX) maxX = c.Right;
-                if (c.Bottom > maxY) maxY = c.Bottom;
-            }
-
-            int nuevoInicioX = (this.ClientSize.Width - (maxX - minX)) / 2;
-            int nuevoInicioY = (this.ClientSize.Height - (maxY - minY)) / 2;
-
-            this.SuspendLayout();
-            foreach (Control c in this.Controls)
-            {
-                c.Left += nuevoInicioX - minX;
-                c.Top += nuevoInicioY - minY;
-            }
-            this.ResumeLayout();
         }
     }
 }

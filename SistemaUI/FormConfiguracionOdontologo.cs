@@ -16,7 +16,7 @@ namespace SistemaUI
 
         private void FormConfiguracionOdontologo_Load(object sender, EventArgs e)
         {
-            CentrarControles();
+            Diseno.CentrarContenido(this);
             MostrarSeccion(labelTratamientos, panelTratamientos);
             RecargarTratamientos();
         }
@@ -212,34 +212,6 @@ namespace SistemaUI
             bool estaActivo = dgvSecretarios.CurrentRow.Cells["Estado"].Value?.ToString() == "Activo";
             Servicios.Usuarios.CambiarEstadoSecretario(id, !estaActivo);
             RecargarSecretarios();
-        }
-
-        private void CentrarControles()
-        {
-            if (this.Controls.Count == 0) return;
-
-            int minX = int.MaxValue, minY = int.MaxValue;
-            int maxX = int.MinValue, maxY = int.MinValue;
-
-            foreach (Control c in this.Controls)
-            {
-                if (!c.Visible) continue;
-                if (c.Left < minX) minX = c.Left;
-                if (c.Top < minY) minY = c.Top;
-                if (c.Right > maxX) maxX = c.Right;
-                if (c.Bottom > maxY) maxY = c.Bottom;
-            }
-
-            int nuevoInicioX = (this.ClientSize.Width - (maxX - minX)) / 2;
-            int nuevoInicioY = (this.ClientSize.Height - (maxY - minY)) / 2;
-
-            this.SuspendLayout();
-            foreach (Control c in this.Controls)
-            {
-                c.Left += nuevoInicioX - minX;
-                c.Top += nuevoInicioY - minY;
-            }
-            this.ResumeLayout();
         }
 
         private void labelObras_Click(object sender, EventArgs e)

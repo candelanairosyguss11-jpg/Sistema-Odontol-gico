@@ -112,6 +112,7 @@
             panelAltaRapida.Name = "panelAltaRapida";
             panelAltaRapida.Size = new Size(809, 808);
             panelAltaRapida.TabIndex = 9;
+            panelAltaRapida.Paint += panelAltaRapida_Paint;
             // 
             // textNumAfiliado
             // 

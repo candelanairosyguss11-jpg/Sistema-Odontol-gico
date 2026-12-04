@@ -338,7 +338,6 @@ namespace SistemaUI
             }
         }
 
-
         private void MostrarErrorAlGuardar(string mensaje, bool pacienteRegistradoAhora)
         {
             if (pacienteRegistradoAhora)
@@ -369,6 +368,11 @@ namespace SistemaUI
         {
             FormTurnos turnos = Parent?.FindForm() as FormTurnos;
             BeginInvoke(new Action(() => turnos?.VolverAlMenu()));
+        }
+
+        private void panelAltaRapida_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

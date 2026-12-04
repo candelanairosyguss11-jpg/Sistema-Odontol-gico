@@ -24,5 +24,21 @@ namespace SistemaUI
             if (hijo.Parent == null) return;
             hijo.Left = Math.Max(0, (hijo.Parent.ClientSize.Width - hijo.Width) / 2);
         }
+
+        public static void CentrarContenido(Control contenedor)
+        {
+            var visibles = contenedor.Controls.Cast<Control>().Where(c => c.Visible).ToList();
+            if (visibles.Count == 0) return;
+
+            Rectangle bloque = visibles.Select(c => c.Bounds).Aggregate(Rectangle.Union);
+
+            int dx = (contenedor.ClientSize.Width - bloque.Width) / 2 - bloque.Left;
+            int dy = (contenedor.ClientSize.Height - bloque.Height) / 2 - bloque.Top;
+
+            contenedor.SuspendLayout();
+            foreach (Control c in visibles)
+                c.Location = new Point(c.Left + dx, c.Top + dy);
+            contenedor.ResumeLayout();
+        }
     }
 }
