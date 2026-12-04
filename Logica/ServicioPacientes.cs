@@ -9,32 +9,33 @@ namespace Sistema_Odontológico
         private readonly IRepositorio<Paciente> _repoPacientes;
         private readonly ServicioUsuarios _servicioUsuarios;
 
-        public ServicioPacientes(IRepositorio<Paciente> repoPacientes)
+        public ServicioPacientes(IRepositorio<Paciente> repoPacientes, ServicioUsuarios servicioUsuarios)
         {
             _repoPacientes = repoPacientes;
+            _servicioUsuarios = servicioUsuarios;
         }
 
         public void Registrar(Paciente paciente)
         {
-            //ValidarDatosObligatorios(paciente);
+            ValidarDatosObligatorios(paciente);
 
-            //if (ExisteDni(paciente.DNI, 0))
-            //{
-            //    throw new InvalidOperationException("Ya existe un paciente con ese DNI.");
-            //}
-            //ValidarDniNoEsDeUsuario(paciente.DNI);
+            if (ExisteDni(paciente.DNI, 0))
+            {
+                throw new InvalidOperationException("Ya existe un paciente con ese DNI.");
+            }
+            ValidarDniNoEsDeUsuario(paciente.DNI);
             _repoPacientes.Agregar(paciente);
         }
 
         public void Actualizar(Paciente paciente)
         {
-            //ValidarDatosObligatorios(paciente);
+            ValidarDatosObligatorios(paciente);
 
-            //if (ExisteDni(paciente.DNI, paciente.Id))
-            //{
-            //    throw new InvalidOperationException("Ya existe otro paciente con ese DNI.");
-            //}
-            //ValidarDniNoEsDeUsuario(paciente.DNI);
+            if (ExisteDni(paciente.DNI, paciente.Id))
+            {
+                throw new InvalidOperationException("Ya existe otro paciente con ese DNI.");
+            }
+            ValidarDniNoEsDeUsuario(paciente.DNI);
             _repoPacientes.Actualizar(paciente);
         }
 
@@ -46,11 +47,12 @@ namespace Sistema_Odontológico
 
         private void ValidarDniNoEsDeUsuario(string dni)
         {
-            if (_servicioUsuarios.DniUsadoPorUsuario(dni))
+            if (_servicioUsuarios != null && _servicioUsuarios.DniUsadoPorUsuario(dni))
             {
                 throw new InvalidOperationException("Ese DNI pertenece a un odontólogo o secretario del consultorio.");
             }
         }
+
         public Paciente ObtenerPorId(int id)
         {
             return _repoPacientes.ObtenerPorId(id);

@@ -17,7 +17,7 @@ public class ContenedorServicios
         new RepositorioJson<Odontologo>("odontologos.json"),
         new RepositorioJson<Secretario>("secretarios.json"));
 
-        Pacientes = new ServicioPacientes(new RepositorioJson<Paciente>("pacientes.json"));
+        Pacientes = new ServicioPacientes(new RepositorioJson<Paciente>("pacientes.json"), Usuarios);
         Tratamientos = new ServicioTratamientos(new RepositorioJson<Tratamiento>("tratamientos.json"));
         Turnos = new ServicioTurnos(new RepositorioJson<Turno>("turnos.json"), Pacientes, Tratamientos, Usuarios);
         Historias = new ServicioHistorias(new RepositorioJson<HistoriaClinica>("historias.json"), Pacientes, Tratamientos);
