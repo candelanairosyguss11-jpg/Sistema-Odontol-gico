@@ -1,78 +1,238 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
-  <Class Name="Sistema_Odontológico.Documento">
-    <Position X="12" Y="4.25" Width="1.5" />
+  <Class Name="Sistema_Odontológico.Documento" Collapsed="true">
+    <Position X="0.5" Y="6.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAQCAEAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAACAMBAA=</HashCode>
       <FileName>Documento.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Sistema_Odontológico.HistoriaClinica">
-    <Position X="8.5" Y="1.5" Width="1.5" />
+  <Class Name="Sistema_Odontológico.HistoriaClinica" Collapsed="true">
+    <Position X="4.75" Y="2" Width="2.25" />
     <TypeIdentifier>
-      <HashCode>AAACAICAIAAAAAAAASAAAAAFAAAAAAAABAEAAAAAIIA=</HashCode>
+      <HashCode>ABACAICAIAAAAAAAASAAAAAFAAAAAAAABAEAAAAAIIA=</HashCode>
       <FileName>HistoriaClinica.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
   <Class Name="Sistema_Odontológico.Odontologo">
-    <Position X="3.5" Y="2.75" Width="1.5" />
+    <Position X="2.5" Y="2.75" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Properties" Collapsed="true" />
+    </Compartments>
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
       <FileName>Odontologo.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Sistema_Odontológico.Paciente">
-    <Position X="3.5" Y="0.5" Width="1.5" />
+  <Class Name="Sistema_Odontológico.Paciente" Collapsed="true">
+    <Position X="2.5" Y="1.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>EAAAAAAAAAAAAAQAEAAAAAAAAAAAAgAAAAAAAAAIAAA=</HashCode>
       <FileName>Paciente.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Sistema_Odontológico.Tratamiento">
-    <Position X="6.5" Y="2.75" Width="1.5" />
+  <Class Name="Sistema_Odontológico.Tratamiento" Collapsed="true">
+    <Position X="5" Y="1" Width="1.5" />
     <TypeIdentifier>
       <HashCode>QAACAAAAAAAAAAAEAAAAgAAAAAAEAAAgAAAAAAAAAAA=</HashCode>
       <FileName>Tratamiento.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
-  <Class Name="Sistema_Odontológico.Turno">
-    <Position X="10.25" Y="1.5" Width="1.5" />
+  <Class Name="Sistema_Odontológico.Turno" Collapsed="true">
+    <Position X="6" Y="0.5" Width="2.5" />
     <TypeIdentifier>
-      <HashCode>QAICgAAAAAAAAACAAQAAIIAAgAgEAEAAAAAAKIAAAAg=</HashCode>
+      <HashCode>QAICgAAAAAAAAACAAQAAIIAAiAgEAEAAAAAAKIAAAAg=</HashCode>
       <FileName>Turno.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
-  <Class Name="Sistema_Odontológico.Usuario">
+  <Class Name="Sistema_Odontológico.Usuario" Collapsed="true">
     <Position X="0.5" Y="3" Width="1.5" />
+    <InheritanceLine Type="Sistema_Odontológico.Persona" ManuallyRouted="true">
+      <Path>
+        <Point X="1.625" Y="1.062" />
+        <Point X="1.625" Y="1.578" />
+        <Point X="1.25" Y="1.578" />
+        <Point X="1.25" Y="3" />
+      </Path>
+    </InheritanceLine>
     <TypeIdentifier>
       <HashCode>AIAAAAAAgAAAAAAAAACAAAAAAAAAAgCgAAAAAAAAAAA=</HashCode>
       <FileName>Usuario.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Sistema_Odontológico.Validador">
-    <Position X="12" Y="1.5" Width="1.5" />
+    <Position X="10.5" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAICBAAAAAAAAgCAAAAAAAAAAgAAQAAA=</HashCode>
       <FileName>Validador.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Sistema_Odontológico.Secretario">
-    <Position X="3.5" Y="5" Width="1.5" />
+    <Position X="2.5" Y="4.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
       <FileName>Secretario.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Sistema_Odontológico.Persona" Collapsed="true">
-    <Position X="0.5" Y="0.5" Width="1.25" />
+    <Position X="0.5" Y="0.5" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAACAAAAAAAAAAAEAAAAgABAAIEAAAAAAAAAAgAAAAA=</HashCode>
       <FileName>Persona.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.2" />
   </Class>
+  <Class Name="Sistema_Odontológico.Consentimiento" Collapsed="true">
+    <Position X="3.25" Y="6" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>Consentimiento.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ContenedorServicios" Collapsed="true">
+    <Position X="11" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAABAAAAAAAAAAAAAAAAQAAAAQCAAABAAAAgA=</HashCode>
+      <FileName>ContenedorServicios.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.Estudio" Collapsed="true">
+    <Position X="2.5" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAACAAQ=</HashCode>
+      <FileName>Estudio.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ObraSocial" Collapsed="true">
+    <Position X="4.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAEAAAAgAAAAAAAAAAgAAAAAAgAAAA=</HashCode>
+      <FileName>ObraSocial.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Sistema_Odontológico.Observacion" Collapsed="true">
+    <Position X="4.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAAAAAAAEAAAQAAAAAAQAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Observacion.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.PiezaDental" Collapsed="true">
+    <Position X="13.5" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAgAAAgAAAAAAAAAAAAAAAAAACABAAg=</HashCode>
+      <FileName>PiezaDental.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.RepositorioJson&lt;T&gt;" Collapsed="true">
+    <Position X="11" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAQAAAiEAAgAAAAAABAAAAAYAAAABAAAAAA=</HashCode>
+      <FileName>RepositorioJson.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Sistema_Odontológico.Rutas" Collapsed="true">
+    <Position X="9.5" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>JAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Rutas.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioArchivos" Collapsed="true">
+    <Position X="15" Y="11" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAAAAAAAAAAAAAAAAAAQAgAAAIAAAAAABAAAAAA=</HashCode>
+      <FileName>ServicioArchivos.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioContrasenas" Collapsed="true">
+    <Position X="11.25" Y="11.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAAAIAACAAAAAEAAAAAAAAAAAEAAEAAAAAA=</HashCode>
+      <FileName>ServicioContrasenas.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioHistorias" Collapsed="true">
+    <Position X="15" Y="11.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAABAAAASAQAAAEAEAAAEEAQAAAQAAAEIAAAA=</HashCode>
+      <FileName>ServicioHistorias.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioObraSocial" Collapsed="true">
+    <Position X="13" Y="11.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAAgAAAABAAAUAAAAAQAAQAAAAgAAAAAAAA=</HashCode>
+      <FileName>ServicioObraSocial.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioPacientes" Collapsed="true">
+    <Position X="13" Y="11" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAIiAgAAAAAAAAAAAAAgMAAIAAAAAAAY=</HashCode>
+      <FileName>ServicioPacientes.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioTratamientos" Collapsed="true">
+    <Position X="9.5" Y="11" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAABQAAAAAACAAAAAEAAAAAQgEAAIAAgAAAEAAAI=</HashCode>
+      <FileName>ServicioTratamientos.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioTurnos" Collapsed="true">
+    <Position X="11.25" Y="11" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AiAAAAAAABAAAISBQAAEAAAEAAAAAABAACgAaAACAAA=</HashCode>
+      <FileName>ServicioTurnos.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sistema_Odontológico.ServicioUsuarios" Collapsed="true">
+    <Position X="9.5" Y="11.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ARACAALAAAAAAAAAAAIAAAAgAgAAAACAAAIAgCACAAQ=</HashCode>
+      <FileName>ServicioUsuarios.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="Sistema_Odontológico.IEntidad">
+    <Position X="12.5" Y="7.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>IEntidad.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Sistema_Odontológico.IRepositorio&lt;T&gt;" Collapsed="true">
+    <Position X="13" Y="10.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAAQAAAiAAAAAAAAAAAAAAAAIAAAAAAAAAAA=</HashCode>
+      <FileName>IRepositorio.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="Sistema_Odontológico.TipoEstudio">
+    <Position X="14.75" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAABAAAAAAAgAEAAAAAAAAAAgAAAAAAAAAAA=</HashCode>
+      <FileName>Estudio.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="Sistema_Odontológico.EstadoPieza" Collapsed="true">
+    <Position X="15" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAwACQAAAAACAAAAAAAAAEAAAEAEAAAAAAAAAA=</HashCode>
+      <FileName>PiezaDental.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="Sistema_Odontológico.EstadoTurno" Collapsed="true">
+    <Position X="7" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAABAEAAAABACAAAAAAAAAAAAAAAAAAAAAAAAQA=</HashCode>
+      <FileName>Turno.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
   <Font Name="Segoe UI" Size="9" />
 </ClassDiagram>
