@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace Sistema_Odontológico
 {
-    public class HistoriaClinica : IEntidad
+    public class HistoriaClinica : IEntidad // INTERFAZ
     {
-        public int Id { get; set; }
+        public int Id { get; set; } // de IEntidad
         public int PacienteId { get; set; }
         public DateTime FechaCreacion { get; set; } = DateTime.Now;
 

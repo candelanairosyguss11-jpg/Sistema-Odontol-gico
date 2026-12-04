@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace Sistema_Odontológico
 {
-    public class Paciente : Persona
+    public class Paciente : Persona // HERENCIA
     {
         public DateOnly FechaNacimiento 
         { 

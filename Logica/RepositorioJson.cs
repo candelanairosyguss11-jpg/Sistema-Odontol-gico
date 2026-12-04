@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace Sistema_Odontológico
 {
-    public class RepositorioJson<T> : IRepositorio<T> where T : IEntidad
+    public class RepositorioJson<T> : IRepositorio<T> where T : IEntidad // INTERFAZ
     {
         private readonly string _ruta;
         private List<T> _items;

@@ -44,7 +44,6 @@ namespace Sistema_Odontológico
             return _repoPacientes.ObtenerTodos().FirstOrDefault(p => p.DNI == dni);
         }
 
-        //
         private void ValidarDniNoEsDeUsuario(string dni)
         {
             if (_servicioUsuarios.DniUsadoPorUsuario(dni))

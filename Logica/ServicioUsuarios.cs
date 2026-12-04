@@ -87,19 +87,12 @@ namespace Sistema_Odontológico
             return _repoSecretarios.ObtenerTodos().OrderBy(s => s.Apellido).ToList();
         }
 
-        //
         public bool DniUsadoPorUsuario(string dni)
         {
             string normalizado = Validador.NormalizarDni(dni);
             return _repoOdontologos.ObtenerTodos().Any(o => o.DNI == normalizado)
                 || _repoSecretarios.ObtenerTodos().Any(s => s.DNI == normalizado);
         }
-
-        //public bool DniUsadoPorPaciente(string dni)
-        //{
-        //    string normalizado = Validador.NormalizarDni(dni);
-        //    return _repoPacientes.ObtenerTodos().Any(p => p.DNI == normalizado);
-        //}
 
         // busca a alguien del personal (odontólogo o secretario) por DNI
         public Usuario BuscarPorDni(string dni)
@@ -131,14 +124,8 @@ namespace Sistema_Odontológico
             {
                 throw new InvalidOperationException("Ya existe un usuario con ese DNI.");
             }
-
-            //if (DniUsadoPorPaciente(usuario.DNI))
-            //{
-            //    throw new InvalidOperationException("Ese DNI ya está registrado como paciente.");
-            //}
         }
 
-        //
         public void ActualizarDatos(Usuario usuario)
         {
             if (usuario is Odontologo odontologo)
@@ -160,8 +147,6 @@ namespace Sistema_Odontológico
             }
             secretario.Activo = activo;
             _repoSecretarios.Actualizar(secretario);
-        }
-
-        
+        }               
     }
 }
