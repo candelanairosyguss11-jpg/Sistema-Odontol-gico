@@ -9,7 +9,7 @@ namespace Sistema_Odontológico
     {
         public string HashContrasena { get; set; } = string.Empty;
         public string SalContrasena { get; set; } = string.Empty;
-        public bool Activo { get; set; } = true; //para dar de baja a secretarios
+        public bool Activo { get; set; } = true; //para dar de baja
         
         [JsonIgnore]
         public abstract string Rol { get; }
