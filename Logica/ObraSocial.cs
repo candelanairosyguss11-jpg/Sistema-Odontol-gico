@@ -4,11 +4,11 @@ using System.Text;
 
 namespace Sistema_Odontológico
 {
-    public class ObraSocial : IEntidad
+    public class ObraSocial : IEntidad //INTERFAZ
     {
         public const string AtencionParticular = "Atención particular";
 
-        public int Id { get; set; }
+        public int Id { get; set; } // de IEntidad
 
         public string Nombre
         {

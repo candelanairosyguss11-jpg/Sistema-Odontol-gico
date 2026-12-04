@@ -7,7 +7,7 @@ namespace Sistema_Odontológico
 {
     public enum EstadoTurno { Pendiente, Asistio, NoAsistio, Cancelado, Reprogramado }
 
-    public class Turno : IEntidad
+    public class Turno : IEntidad // INTERFAZ
     {
         public const int DuracionMinima = 15;
         public const int DuracionMaxima = 240; // 4 horas

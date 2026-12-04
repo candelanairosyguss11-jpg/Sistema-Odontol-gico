@@ -5,10 +5,10 @@ using System.Text.Json.Serialization;
 
 namespace Sistema_Odontológico
 {
-    public class Secretario : Usuario
+    public class Secretario : Usuario // HERENCIA
     {
         [JsonIgnore]
-        public override string Rol
+        public override string Rol // sobreescritura
         {
             get { return "Secretario"; }
         }

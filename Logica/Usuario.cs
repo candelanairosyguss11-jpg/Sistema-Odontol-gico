@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 
 namespace Sistema_Odontológico
 {
-    public abstract class Usuario : Persona
+    public abstract class Usuario : Persona // HERENCIA
     {
         public string HashContrasena { get; set; } = string.Empty;
         public string SalContrasena { get; set; } = string.Empty;

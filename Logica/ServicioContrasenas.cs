@@ -37,7 +37,7 @@ namespace Sistema_Odontológico
                 byte[] calculado = Rfc2898DeriveBytes.Pbkdf2(
                     contrasena, sal, Iteraciones, Algoritmo, esperado.Length);
 
-                return CryptographicOperations.FixedTimeEquals(calculado, esperado); //compara los dos arreglos de bytes en tiempo constante para q no se detenga en la primera diferencia?
+                return CryptographicOperations.FixedTimeEquals(calculado, esperado); //compara los dos arreglos de bytes en tiempo constante para q no se detenga en la primera diferencia
             }
             catch (FormatException)
             {
